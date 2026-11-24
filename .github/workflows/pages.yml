@@ -1,0 +1,59 @@
+name: Verify research and deploy Pages
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the Markdown renderer
+        run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Verify exact reference results
+        run: python scripts/calculate.py --check
+      - name: Test the independent rational model
+        run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Test the browser probability module
+        run: node --test tests/probability.test.cjs
+      - name: Cross-check JavaScript against rational arithmetic
+        run: python scripts/verify_reference.py
+      - name: Build the readable research page
+        run: python scripts/build.py
+      - name: Upload the Pages website
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify-and-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified website
+        id: deployment
+        uses: actions/deploy-pages@v4

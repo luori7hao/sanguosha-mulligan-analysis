@@ -1,0 +1,4887 @@
+{
+  "schemaVersion": 1,
+  "modelMetadata": {
+    "date": "2026-11-24",
+    "N160": "calculation benchmark only; not a verified current game deck",
+    "openingHandSize": 4,
+    "extraRefreshes": 7,
+    "candidateHands": 8,
+    "stoppingPolicy": "Stop on the opening-hand target; otherwise use all r extra refreshes. No global optimality claim for d>0,t>1.",
+    "mechanisms": {
+      "return-first": "Return own previous hand and uniformly reshuffle before drawing replacement.",
+      "draw-first": "Draw excluding only the immediately preceding own hand, then return the old hand."
+    },
+    "opponentsNone": "Single-player unlocked population, not a complete three-player game. Published API inputs explicitly canonicalize unused o,b to zero.",
+    "randomOpponents": "Uniform o-card hand locked once; exact hypergeometric B mixture, never substitution of E[B].",
+    "farmerCategories": "P=12 and W=7 are disjoint; no farmer extra draw.",
+    "sharedModel": "Initial joint without-replacement deal in seats 0,1,2. Explicit order governs refreshes. Success stops own refreshes; opponents current hands stay excluded. Landlord d=3 excludes all three final hands.",
+    "jointProbabilityEvent": "landlord final AK>=1 AND farmer1 good>=2 AND farmer2 good>=2",
+    "arithmetic": "single/farmer/static-opponent and pure-AK competition: Fraction/math.comb; full two-category shared DP: independent positive float summation.",
+    "simulation": "Physical labeled-card seeded model experiment, not game-server measurements.",
+    "referenceLimits": "Single/farmer: N<=10000, h/d<=30, r<=50. Large two-category shared: N<=160, KA<=2, KG<=19, h<=4, refreshes<=7; exact two-category requires N<=12. Pure-AK reference has a 5000-state preflight budget.",
+    "tolerance": 1e-12
+  },
+  "headline": {
+    "return-first": {
+      "landlordAK": 0.35939217592338524,
+      "farmerUnion": 0.4381569606526582
+    },
+    "draw-first": {
+      "landlordAK": 0.36530133800884385,
+      "farmerUnion": 0.44158208288034034
+    }
+  },
+  "singleCases": [
+    {
+      "id": "ak-160-return-first-r0",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 0,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.08584905660377358,
+      "exact": {
+        "numerator": "91",
+        "denominator": "1060"
+      }
+    },
+    {
+      "id": "ak-160-return-first-r1",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 1,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.131125400498398,
+      "exact": {
+        "numerator": "58933",
+        "denominator": "449440"
+      }
+    },
+    {
+      "id": "ak-160-return-first-r2",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 2,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.17415928396427924,
+      "exact": {
+        "numerator": "33188239",
+        "denominator": "190562560"
+      }
+    },
+    {
+      "id": "ak-160-return-first-r3",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 3,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.21506177225850126,
+      "exact": {
+        "numerator": "17376674077",
+        "denominator": "80798525440"
+      }
+    },
+    {
+      "id": "ak-160-return-first-r4",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 4,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.25393842976456604,
+      "exact": {
+        "numerator": "8699568687271",
+        "denominator": "34258574786560"
+      }
+    },
+    {
+      "id": "ak-160-return-first-r5",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 5,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.290889592441321,
+      "exact": {
+        "numerator": "4225356251487973",
+        "denominator": "14525635709501440"
+      }
+    },
+    {
+      "id": "ak-160-return-first-r6",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 6,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.3260106267779537,
+      "exact": {
+        "numerator": "2007856919249183359",
+        "denominator": "6158869540828610560"
+      }
+    },
+    {
+      "id": "ak-160-return-first-r7",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.35939217592338524,
+      "exact": {
+        "numerator": "938502598814821715437",
+        "denominator": "2611360685311330877440"
+      }
+    },
+    {
+      "id": "ak-160-draw-first-r0",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 0,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.08584905660377358,
+      "exact": {
+        "numerator": "91",
+        "denominator": "1060"
+      }
+    },
+    {
+      "id": "ak-160-draw-first-r1",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 1,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.13227491923779203,
+      "exact": {
+        "numerator": "141263",
+        "denominator": "1067950"
+      }
+    },
+    {
+      "id": "ak-160-draw-first-r2",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 2,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.17634300853373874,
+      "exact": {
+        "numerator": "569213872",
+        "denominator": "3227878875"
+      }
+    },
+    {
+      "id": "ak-160-draw-first-r3",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 3,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.21817306583401042,
+      "exact": {
+        "numerator": "4257108012161",
+        "denominator": "19512527799375"
+      }
+    },
+    {
+      "id": "ak-160-draw-first-r4",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 4,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.2578787513243262,
+      "exact": {
+        "numerator": "30417631808187943",
+        "denominator": "117953230547221875"
+      }
+    },
+    {
+      "id": "ak-160-draw-first-r5",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 5,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.29556795286997245,
+      "exact": {
+        "numerator": "210748013093379532559",
+        "denominator": "713027278657956234375"
+      }
+    },
+    {
+      "id": "ak-160-draw-first-r6",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 6,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.3313430791675603,
+      "exact": {
+        "numerator": "1428171473677804321776667",
+        "denominator": "4310249899487345436796875"
+      }
+    },
+    {
+      "id": "ak-160-draw-first-r7",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.36530133800884385,
+      "exact": {
+        "numerator": "9518094635105856247451155871",
+        "denominator": "26055460642401003165437109375"
+      }
+    }
+  ],
+  "farmerCases": [
+    {
+      "id": "farmer-union-return-first-r0",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 0,
+        "event": "union",
+        "model": "return-first"
+      },
+      "probability": 0.06953107054136325,
+      "exact": {
+        "numerator": "365655",
+        "denominator": "5258872"
+      }
+    },
+    {
+      "id": "farmer-same-kind-return-first-r0",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 0,
+        "event": "same-kind",
+        "model": "return-first"
+      },
+      "probability": 0.03800035444863461,
+      "exact": {
+        "numerator": "199839",
+        "denominator": "5258872"
+      }
+    },
+    {
+      "id": "farmer-one-each-return-first-r0",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 0,
+        "event": "one-each",
+        "model": "return-first"
+      },
+      "probability": 0.03548669752753062,
+      "exact": {
+        "numerator": "46655",
+        "denominator": "1314718"
+      }
+    },
+    {
+      "id": "farmer-union-return-first-r1",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 1,
+        "event": "union",
+        "model": "return-first"
+      },
+      "probability": 0.13422757131209845,
+      "exact": {
+        "numerator": "3712162103295",
+        "denominator": "27655734712384"
+      }
+    },
+    {
+      "id": "farmer-same-kind-return-first-r1",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 1,
+        "event": "same-kind",
+        "model": "return-first"
+      },
+      "probability": 0.07455668195904736,
+      "exact": {
+        "numerator": "2061919817295",
+        "denominator": "27655734712384"
+      }
+    },
+    {
+      "id": "farmer-one-each-return-first-r1",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 1,
+        "event": "one-each",
+        "model": "return-first"
+      },
+      "probability": 0.0697140893536508,
+      "exact": {
+        "numerator": "120499647555",
+        "denominator": "1728483419524"
+      }
+    },
+    {
+      "id": "farmer-union-return-first-r2",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 2,
+        "event": "union",
+        "model": "return-first"
+      },
+      "probability": 0.1944256551239643,
+      "exact": {
+        "numerator": "28276872386855621535",
+        "denominator": "145437968918384270848"
+      }
+    },
+    {
+      "id": "farmer-same-kind-return-first-r2",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 2,
+        "event": "same-kind",
+        "model": "return-first"
+      },
+      "probability": 0.10972385606672405,
+      "exact": {
+        "numerator": "15958014768237481911",
+        "denominator": "145437968918384270848"
+      }
+    },
+    {
+      "id": "farmer-one-each-return-first-r2",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 2,
+        "event": "one-each",
+        "model": "return-first"
+      },
+      "probability": 0.10272686407888117,
+      "exact": {
+        "numerator": "233443538515428185",
+        "denominator": "2272468264349754232"
+      }
+    },
+    {
+      "id": "farmer-union-return-first-r3",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 3,
+        "event": "union",
+        "model": "return-first"
+      },
+      "probability": 0.25043810172385245,
+      "exact": {
+        "numerator": "191544993195044304397553535",
+        "denominator": "764839662481761327202963456"
+      }
+    },
+    {
+      "id": "farmer-same-kind-return-first-r3",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 3,
+        "event": "same-kind",
+        "model": "return-first"
+      },
+      "probability": 0.14355466509335219,
+      "exact": {
+        "numerator": "109796301597681767126645535",
+        "denominator": "764839662481761327202963456"
+      }
+    },
+    {
+      "id": "farmer-one-each-return-first-r3",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 3,
+        "event": "one-each",
+        "model": "return-first"
+      },
+      "probability": 0.13456812445289276,
+      "exact": {
+        "numerator": "402043120653727194249615",
+        "denominator": "2987654931569380184386576"
+      }
+    },
+    {
+      "id": "farmer-union-return-first-r4",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 4,
+        "event": "union",
+        "model": "return-first"
+      },
+      "probability": 0.3025559429480094,
+      "exact": {
+        "numerator": "1216938663751643544129683318375775",
+        "denominator": "4022193885514785154310502835781632"
+      }
+    },
+    {
+      "id": "farmer-same-kind-return-first-r4",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 4,
+        "event": "same-kind",
+        "model": "return-first"
+      },
+      "probability": 0.17609989138568438,
+      "exact": {
+        "numerator": "708307906371317485258927954951239",
+        "denominator": "4022193885514785154310502835781632"
+      }
+    },
+    {
+      "id": "farmer-one-each-return-first-r4",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 4,
+        "event": "one-each",
+        "model": "return-first"
+      },
+      "probability": 0.1652794436511165,
+      "exact": {
+        "numerator": "649205046537896699624305249025",
+        "denominator": "3927923716323032377256350425568"
+      }
+    },
+    {
+      "id": "farmer-union-return-first-r5",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 5,
+        "event": "union",
+        "model": "return-first"
+      },
+      "probability": 0.3510499748775459,
+      "exact": {
+        "numerator": "7425480262634734733675023532510487267135",
+        "denominator": "21152202803104909234019182669012622639104"
+      }
+    },
+    {
+      "id": "farmer-same-kind-return-first-r5",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 5,
+        "event": "same-kind",
+        "model": "return-first"
+      },
+      "probability": 0.20740838754329693,
+      "exact": {
+        "numerator": "4387144276380794561854186644920597049135",
+        "denominator": "21152202803104909234019182669012622639104"
+      }
+    },
+    {
+      "id": "farmer-one-each-return-first-r5",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 5,
+        "event": "one-each",
+        "model": "return-first"
+      },
+      "probability": 0.1949009195542814,
+      "exact": {
+        "numerator": "1006490179913035978176590416099263615",
+        "denominator": "5164112012476784480961714518801909824"
+      }
+    },
+    {
+      "id": "farmer-union-return-first-r6",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 6,
+        "event": "union",
+        "model": "return-first"
+      },
+      "probability": 0.39617216485215473,
+      "exact": {
+        "numerator": "44068894970258074375274381863518179504930096415",
+        "denominator": "111236727059569920233324927200955748843350130688"
+      }
+    },
+    {
+      "id": "farmer-same-kind-return-first-r6",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 6,
+        "event": "same-kind",
+        "model": "return-first"
+      },
+      "probability": 0.2375271497496665,
+      "exact": {
+        "numerator": "26421742725941242211058030870205396346852490711",
+        "denominator": "111236727059569920233324927200955748843350130688"
+      }
+    },
+    {
+      "id": "farmer-one-each-return-first-r6",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 6,
+        "event": "one-each",
+        "model": "return-first"
+      },
+      "probability": 0.22347122710175166,
+      "exact": {
+        "numerator": "1517224602953168521553810563684783620266465",
+        "denominator": "6789351016819453139241023388730209279989632"
+      }
+    },
+    {
+      "id": "farmer-union-return-first-r7",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 7,
+        "event": "union",
+        "model": "return-first"
+      },
+      "probability": 0.4381569606526582,
+      "exact": {
+        "numerator": "256312931472648343103273411254724310105890723626237695",
+        "denominator": "584979709305214585557265926559144560831326388471463936"
+      }
+    },
+    {
+      "id": "farmer-same-kind-return-first-r7",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 7,
+        "event": "same-kind",
+        "model": "return-first"
+      },
+      "probability": 0.26650138831663983,
+      "exact": {
+        "numerator": "155897904666904093696242963214299612789912443405701695",
+        "denominator": "584979709305214585557265926559144560831326388471463936"
+      }
+    },
+    {
+      "id": "farmer-one-each-return-first-r7",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 7,
+        "event": "one-each",
+        "model": "return-first"
+      },
+      "probability": 0.2510276687870163,
+      "exact": {
+        "numerator": "2240693553384315321158379631019025685823870688255",
+        "denominator": "8926081990130837792316679787584603284169409003776"
+      }
+    },
+    {
+      "id": "farmer-union-draw-first-r0",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 0,
+        "event": "union",
+        "model": "draw-first"
+      },
+      "probability": 0.06953107054136325,
+      "exact": {
+        "numerator": "365655",
+        "denominator": "5258872"
+      }
+    },
+    {
+      "id": "farmer-same-kind-draw-first-r0",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 0,
+        "event": "same-kind",
+        "model": "draw-first"
+      },
+      "probability": 0.03800035444863461,
+      "exact": {
+        "numerator": "199839",
+        "denominator": "5258872"
+      }
+    },
+    {
+      "id": "farmer-one-each-draw-first-r0",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 0,
+        "event": "one-each",
+        "model": "draw-first"
+      },
+      "probability": 0.03548669752753062,
+      "exact": {
+        "numerator": "46655",
+        "denominator": "1314718"
+      }
+    },
+    {
+      "id": "farmer-union-draw-first-r1",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 1,
+        "event": "union",
+        "model": "draw-first"
+      },
+      "probability": 0.13499323054064072,
+      "exact": {
+        "numerator": "3212577",
+        "denominator": "23798060"
+      }
+    },
+    {
+      "id": "farmer-same-kind-draw-first-r1",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 1,
+        "event": "same-kind",
+        "model": "draw-first"
+      },
+      "probability": 0.07481347661688022,
+      "exact": {
+        "numerator": "74124042897",
+        "denominator": "990784631980"
+      }
+    },
+    {
+      "id": "farmer-one-each-draw-first-r1",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 1,
+        "event": "one-each",
+        "model": "draw-first"
+      },
+      "probability": 0.06993471299630065,
+      "exact": {
+        "numerator": "4724334469",
+        "denominator": "67553497635"
+      }
+    },
+    {
+      "id": "farmer-union-draw-first-r2",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 2,
+        "event": "union",
+        "model": "draw-first"
+      },
+      "probability": 0.19583923630949296,
+      "exact": {
+        "numerator": "885453639055059",
+        "denominator": "4521329105142850"
+      }
+    },
+    {
+      "id": "farmer-same-kind-draw-first-r2",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 2,
+        "event": "same-kind",
+        "model": "draw-first"
+      },
+      "probability": 0.11021296244330853,
+      "exact": {
+        "numerator": "432033967902706753",
+        "denominator": "3919992334158850950"
+      }
+    },
+    {
+      "id": "farmer-one-each-draw-first-r2",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 2,
+        "event": "one-each",
+        "model": "draw-first"
+      },
+      "probability": 0.10314792224273564,
+      "exact": {
+        "numerator": "1819525790141716303",
+        "denominator": "17639965503714829275"
+      }
+    },
+    {
+      "id": "farmer-union-draw-first-r3",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 3,
+        "event": "union",
+        "model": "draw-first"
+      },
+      "probability": 0.2524053729432139,
+      "exact": {
+        "numerator": "619105209248054304",
+        "denominator": "2452821039539996125"
+      }
+    },
+    {
+      "id": "farmer-same-kind-draw-first-r3",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 3,
+        "event": "same-kind",
+        "model": "draw-first"
+      },
+      "probability": 0.14425807976187288,
+      "exact": {
+        "numerator": "46937130771399490805056",
+        "denominator": "325369163716020025977375"
+      }
+    },
+    {
+      "id": "farmer-one-each-draw-first-r3",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 3,
+        "event": "one-each",
+        "model": "draw-first"
+      },
+      "probability": 0.13517515006170883,
+      "exact": {
+        "numerator": "56604609458095477343655383",
+        "denominator": "418750113702517773432881625"
+      }
+    },
+    {
+      "id": "farmer-union-draw-first-r4",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 4,
+        "event": "union",
+        "model": "draw-first"
+      },
+      "probability": 0.30499254239864254,
+      "exact": {
+        "numerator": "16598043410316633805984827",
+        "denominator": "54421145119745418124735625"
+      }
+    },
+    {
+      "id": "farmer-same-kind-draw-first-r4",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 4,
+        "event": "same-kind",
+        "model": "draw-first"
+      },
+      "probability": 0.17700055798223793,
+      "exact": {
+        "numerator": "195498878536503207134832986290201",
+        "denominator": "1104509956155740467328638724956875"
+      }
+    },
+    {
+      "id": "farmer-one-each-draw-first-r4",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 4,
+        "event": "one-each",
+        "model": "draw-first"
+      },
+      "probability": 0.16605866118170728,
+      "exact": {
+        "numerator": "1650721001229796385134566118092907",
+        "denominator": "9940589605401664205957748524611875"
+      }
+    },
+    {
+      "id": "farmer-union-draw-first-r5",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 5,
+        "event": "union",
+        "model": "draw-first"
+      },
+      "probability": 0.3538806344753557,
+      "exact": {
+        "numerator": "426866633249755587556027373001",
+        "denominator": "1206244681579157192734765128125"
+      }
+    },
+    {
+      "id": "farmer-same-kind-draw-first-r5",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 5,
+        "event": "same-kind",
+        "model": "draw-first"
+      },
+      "probability": 0.20849024043436074,
+      "exact": {
+        "numerator": "780934360063548062563666936663774075139",
+        "denominator": "3745663866263374081125909432816377559375"
+      }
+    },
+    {
+      "id": "farmer-one-each-draw-first-r5",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 5,
+        "event": "one-each",
+        "model": "draw-first"
+      },
+      "probability": 0.19583930015989479,
+      "exact": {
+        "numerator": "323171580299322865513113286793960242033",
+        "denominator": "1650187577444703266510016043828194309375"
+      }
+    },
+    {
+      "id": "farmer-union-draw-first-r6",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 6,
+        "event": "union",
+        "model": "draw-first"
+      },
+      "probability": 0.3993298489961811,
+      "exact": {
+        "numerator": "523155747718588782149982484242862137",
+        "denominator": "1310084254992898939671337384179640625"
+      }
+    },
+    {
+      "id": "farmer-same-kind-draw-first-r6",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 6,
+        "event": "same-kind",
+        "model": "draw-first"
+      },
+      "probability": 0.2387750616791482,
+      "exact": {
+        "numerator": "958829341736103679163051344707264654069023801",
+        "denominator": "4015617606768841714526734851548886706456715625"
+      }
+    },
+    {
+      "id": "farmer-one-each-draw-first-r6",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 6,
+        "event": "one-each",
+        "model": "draw-first"
+      },
+      "probability": 0.22455645131573246,
+      "exact": {
+        "numerator": "1257917311265694795125068953481158595792973115979",
+        "denominator": "5601786561442534191764795117910696955507118296875"
+      }
+    },
+    {
+      "id": "farmer-union-draw-first-r7",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 7,
+        "event": "union",
+        "model": "draw-first"
+      },
+      "probability": 0.44158208288034034,
+      "exact": {
+        "numerator": "89758677789398614624326938619172639972467",
+        "denominator": "203266122583423234984706351842392141171875"
+      }
+    },
+    {
+      "id": "farmer-same-kind-draw-first-r7",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 7,
+        "event": "same-kind",
+        "model": "draw-first"
+      },
+      "probability": 0.26790112223054274,
+      "exact": {
+        "numerator": "2739352621623221803535714645195164646719100152297309",
+        "denominator": "10225237575771957559097256311993343366255375757078125"
+      }
+    },
+    {
+      "id": "farmer-one-each-draw-first-r7",
+      "api": "farmerProbability",
+      "params": {
+        "N": 160,
+        "P": 12,
+        "W": 7,
+        "h": 4,
+        "r": 7,
+        "event": "one-each",
+        "model": "draw-first"
+      },
+      "probability": 0.2522480925571172,
+      "exact": {
+        "numerator": "33543753250986051966796864293010403606437269748061855471",
+        "denominator": "132979214672914308056059818337473430478151161720801015625"
+      }
+    }
+  ],
+  "opponentCases": [
+    {
+      "id": "fixed-o8-b0-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "fixed",
+        "o": 8,
+        "b": 0
+      },
+      "probability": 0.3745111628347878,
+      "exact": {
+        "numerator": "110024429907777202182658418329",
+        "denominator": "293781443188419668778338703424"
+      }
+    },
+    {
+      "id": "fixed-o8-b1-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "fixed",
+        "o": 8,
+        "b": 1
+      },
+      "probability": 0.20849929425060623,
+      "exact": {
+        "numerator": "3626046369699",
+        "denominator": "17391168553984"
+      }
+    },
+    {
+      "id": "fixed-o8-b2-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "fixed",
+        "o": 8,
+        "b": 2
+      },
+      "probability": 0.0,
+      "exact": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "random-o8-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "return-first",
+        "opponents": "random",
+        "o": 8,
+        "b": 0
+      },
+      "probability": 0.3578164501966008,
+      "exact": {
+        "numerator": "58257418851568604725181937239",
+        "denominator": "162813696294732406189459232640"
+      },
+      "mixing": [
+        {
+          "B": 0,
+          "weight": 0.9022012578616352,
+          "exact": {
+            "numerator": "2869",
+            "denominator": "3180"
+          }
+        },
+        {
+          "B": 1,
+          "weight": 0.09559748427672957,
+          "exact": {
+            "numerator": "76",
+            "denominator": "795"
+          }
+        },
+        {
+          "B": 2,
+          "weight": 0.00220125786163522,
+          "exact": {
+            "numerator": "7",
+            "denominator": "3180"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixed-o8-b0-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "fixed",
+        "o": 8,
+        "b": 0
+      },
+      "probability": 0.38092065416641685,
+      "exact": {
+        "numerator": "70363866895827311808755713",
+        "denominator": "184720534647319754895439873"
+      }
+    },
+    {
+      "id": "fixed-o8-b1-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "fixed",
+        "o": 8,
+        "b": 1
+      },
+      "probability": 0.21253755455438608,
+      "exact": {
+        "numerator": "383355191287",
+        "denominator": "1803705665527"
+      }
+    },
+    {
+      "id": "fixed-o8-b2-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "fixed",
+        "o": 8,
+        "b": 2
+      },
+      "probability": 0.0,
+      "exact": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "random-o8-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first",
+        "opponents": "random",
+        "o": 8,
+        "b": 0
+      },
+      "probability": 0.3639851488641457,
+      "exact": {
+        "numerator": "74523872269063877105822321",
+        "denominator": "204744266357084984512896060"
+      },
+      "mixing": [
+        {
+          "B": 0,
+          "weight": 0.9022012578616352,
+          "exact": {
+            "numerator": "2869",
+            "denominator": "3180"
+          }
+        },
+        {
+          "B": 1,
+          "weight": 0.09559748427672957,
+          "exact": {
+            "numerator": "76",
+            "denominator": "795"
+          }
+        },
+        {
+          "B": 2,
+          "weight": 0.00220125786163522,
+          "exact": {
+            "numerator": "7",
+            "denominator": "3180"
+          }
+        }
+      ]
+    }
+  ],
+  "sensitivityCases": [
+    {
+      "id": "ak-161-return-first-r0",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 0,
+        "d": 3,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 0.08532608695652173,
+      "exact": {
+        "numerator": "157",
+        "denominator": "1840"
+      }
+    },
+    {
+      "id": "ak-161-return-first-r1",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 1,
+        "d": 3,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 0.13034963205509048,
+      "exact": {
+        "numerator": "1544591",
+        "denominator": "11849600"
+      }
+    },
+    {
+      "id": "ak-161-return-first-r2",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 2,
+        "d": 3,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 0.17315695606728554,
+      "exact": {
+        "numerator": "13213853893",
+        "denominator": "76311424000"
+      }
+    },
+    {
+      "id": "ak-161-return-first-r3",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 3,
+        "d": 3,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 0.21385714937888034,
+      "exact": {
+        "numerator": "105099148794839",
+        "denominator": "491445570560000"
+      }
+    },
+    {
+      "id": "ak-161-return-first-r4",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 4,
+        "d": 3,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 0.25255393255386405,
+      "exact": {
+        "numerator": "799310333938319197",
+        "denominator": "3164909474406400000"
+      }
+    },
+    {
+      "id": "ak-161-return-first-r5",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 5,
+        "d": 3,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 0.2893459206564145,
+      "exact": {
+        "numerator": "5897453478091157243231",
+        "denominator": "20382017015177216000000"
+      }
+    },
+    {
+      "id": "ak-161-return-first-r6",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 6,
+        "d": 3,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 0.3243268745619916,
+      "exact": {
+        "numerator": "42571207040163333272303413",
+        "denominator": "131260189577741271040000000"
+      }
+    },
+    {
+      "id": "ak-161-return-first-r7",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 0.357585939897993,
+      "exact": {
+        "numerator": "302272980803064072545993797799",
+        "denominator": "845315620880653785497600000000"
+      }
+    },
+    {
+      "id": "only-peach-return-first-r3",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 12,
+        "h": 4,
+        "r": 3,
+        "d": 0,
+        "t": 2,
+        "model": "return-first"
+      },
+      "probability": 0.10944350706150319,
+      "exact": {
+        "numerator": "52316709376087724374638516399",
+        "denominator": "478024789051100829501852160000"
+      }
+    },
+    {
+      "id": "only-peach-return-first-r7",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 12,
+        "h": 4,
+        "r": 7,
+        "d": 0,
+        "t": 2,
+        "model": "return-first"
+      },
+      "probability": 0.20690913288508508,
+      "exact": {
+        "numerator": "47280329846762141460601968788738360969604777168423351752799",
+        "denominator": "228507698947349447483307002562165844074736870496665600000000"
+      }
+    },
+    {
+      "id": "only-nullification-return-first-r3",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 7,
+        "h": 4,
+        "r": 3,
+        "d": 0,
+        "t": 2,
+        "model": "return-first"
+      },
+      "probability": 0.03742963205030629,
+      "exact": {
+        "numerator": "1118268247819249153247711839",
+        "denominator": "29876549315693801843865760000"
+      }
+    },
+    {
+      "id": "only-nullification-return-first-r7",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 7,
+        "h": 4,
+        "r": 7,
+        "d": 0,
+        "t": 2,
+        "model": "return-first"
+      },
+      "probability": 0.07345828674519127,
+      "exact": {
+        "numerator": "65569469034211856572513290435832125379054710668284518079",
+        "denominator": "892608199013083779231667978758460328416940900377600000000"
+      }
+    },
+    {
+      "id": "ak-161-draw-first-r0",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 0,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 0.08532608695652173,
+      "exact": {
+        "numerator": "157",
+        "denominator": "1840"
+      }
+    },
+    {
+      "id": "ak-161-draw-first-r1",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 1,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 0.13148552499840233,
+      "exact": {
+        "numerator": "246893",
+        "denominator": "1877720"
+      }
+    },
+    {
+      "id": "ak-161-draw-first-r2",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 2,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 0.175315505853456,
+      "exact": {
+        "numerator": "335941897",
+        "denominator": "1916213260"
+      }
+    },
+    {
+      "id": "ak-161-draw-first-r3",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 3,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 0.21693358664576076,
+      "exact": {
+        "numerator": "424212681083",
+        "denominator": "1955495631830"
+      }
+    },
+    {
+      "id": "ak-161-draw-first-r4",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 4,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 0.25645139192527405,
+      "exact": {
+        "numerator": "511770113008672",
+        "denominator": "1995583292282515"
+      }
+    },
+    {
+      "id": "ak-161-draw-first-r5",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 5,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 0.2939749130579035,
+      "exact": {
+        "numerator": "1197355558115905381",
+        "denominator": "4072985499548613115"
+      }
+    },
+    {
+      "id": "ak-161-draw-first-r6",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 6,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 0.32960479250672076,
+      "exact": {
+        "numerator": "2739992578082131779223",
+        "denominator": "8312963404578719367715"
+      }
+    },
+    {
+      "id": "ak-161-draw-first-r7",
+      "api": "successProbability",
+      "params": {
+        "N": 161,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 0.36343659376679316,
+      "exact": {
+        "numerator": "6166340846994779483008819",
+        "denominator": "16966758308745166229506315"
+      }
+    },
+    {
+      "id": "only-peach-draw-first-r3",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 12,
+        "h": 4,
+        "r": 3,
+        "d": 0,
+        "t": 2,
+        "model": "draw-first"
+      },
+      "probability": 0.11007646698467141,
+      "exact": {
+        "numerator": "9266953716476899",
+        "denominator": "84186511161984875"
+      }
+    },
+    {
+      "id": "only-peach-draw-first-r7",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 12,
+        "h": 4,
+        "r": 7,
+        "d": 0,
+        "t": 2,
+        "model": "draw-first"
+      },
+      "probability": 0.20821918007268223,
+      "exact": {
+        "numerator": "164347423915192696397448561445609739",
+        "denominator": "789300120468367115353392056121796875"
+      }
+    },
+    {
+      "id": "only-nullification-draw-first-r3",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 7,
+        "h": 4,
+        "r": 3,
+        "d": 0,
+        "t": 2,
+        "model": "draw-first"
+      },
+      "probability": 0.03755889210392885,
+      "exact": {
+        "numerator": "2492024613041917491287",
+        "denominator": "66349790247972711179700"
+      }
+    },
+    {
+      "id": "only-nullification-draw-first-r7",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 7,
+        "h": 4,
+        "r": 7,
+        "d": 0,
+        "t": 2,
+        "model": "draw-first"
+      },
+      "probability": 0.07374733425101361,
+      "exact": {
+        "numerator": "17092570968053516287847994141385840313763466151918557",
+        "denominator": "231772051717497704672871143071849116301788517160437500"
+      }
+    },
+    {
+      "id": "permanent-exclusion-counterexample-35",
+      "api": null,
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "distinctDraws": 35
+      },
+      "probability": 0.39072327044025157,
+      "exact": {
+        "numerator": "497",
+        "denominator": "1272"
+      },
+      "interpretation": "Counterexample only: the seven rejected hands stay excluded; eight candidate hands plus 3 extra cards are 35 distinct cards; not either replacement mechanism."
+    }
+  ],
+  "referenceCases": [
+    {
+      "id": "reference-8-3-2-2-1-2-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 8,
+        "K": 3,
+        "h": 2,
+        "r": 2,
+        "d": 1,
+        "t": 2,
+        "model": "return-first"
+      },
+      "probability": 0.4305758017492711,
+      "exact": {
+        "numerator": "2363",
+        "denominator": "5488"
+      }
+    },
+    {
+      "id": "reference-10-4-3-3-2-3-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 10,
+        "K": 4,
+        "h": 3,
+        "r": 3,
+        "d": 2,
+        "t": 3,
+        "model": "return-first"
+      },
+      "probability": 0.33328130511463844,
+      "exact": {
+        "numerator": "377941",
+        "denominator": "1134000"
+      }
+    },
+    {
+      "id": "reference-10000-2-1-50-1-2-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 10000,
+        "K": 2,
+        "h": 1,
+        "r": 50,
+        "d": 1,
+        "t": 2,
+        "model": "return-first"
+      },
+      "probability": 2.000200020002e-08,
+      "exact": {
+        "numerator": "1",
+        "denominator": "49995000"
+      }
+    },
+    {
+      "id": "reference-160-2-4-0-3-3-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 0,
+        "d": 3,
+        "t": 3,
+        "model": "return-first"
+      },
+      "probability": 0.0,
+      "exact": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-160-0-4-7-3-1-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 0,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 0.0,
+      "exact": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-20-20-2-2-1-2-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 20,
+        "K": 20,
+        "h": 2,
+        "r": 2,
+        "d": 1,
+        "t": 2,
+        "model": "return-first"
+      },
+      "probability": 1.0,
+      "exact": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-20-3-0-2-3-1-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 20,
+        "K": 3,
+        "h": 0,
+        "r": 2,
+        "d": 3,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 0.40350877192982454,
+      "exact": {
+        "numerator": "23",
+        "denominator": "57"
+      }
+    },
+    {
+      "id": "reference-5-0-4-0-1-0-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 5,
+        "K": 0,
+        "h": 4,
+        "r": 0,
+        "d": 1,
+        "t": 0,
+        "model": "return-first"
+      },
+      "probability": 1.0,
+      "exact": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-5-2-4-0-1-2-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 5,
+        "K": 2,
+        "h": 4,
+        "r": 0,
+        "d": 1,
+        "t": 2,
+        "model": "return-first"
+      },
+      "probability": 1.0,
+      "exact": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-5-0-4-7-1-0-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 5,
+        "K": 0,
+        "h": 4,
+        "r": 7,
+        "d": 1,
+        "t": 0,
+        "model": "return-first"
+      },
+      "probability": 1.0,
+      "exact": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-5-5-4-7-1-1-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 5,
+        "K": 5,
+        "h": 4,
+        "r": 7,
+        "d": 1,
+        "t": 1,
+        "model": "return-first"
+      },
+      "probability": 1.0,
+      "exact": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-8-3-2-2-1-2-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 8,
+        "K": 3,
+        "h": 2,
+        "r": 2,
+        "d": 1,
+        "t": 2,
+        "model": "draw-first"
+      },
+      "probability": 0.4507936507936508,
+      "exact": {
+        "numerator": "142",
+        "denominator": "315"
+      }
+    },
+    {
+      "id": "reference-10-4-3-3-2-3-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 10,
+        "K": 4,
+        "h": 3,
+        "r": 3,
+        "d": 2,
+        "t": 3,
+        "model": "draw-first"
+      },
+      "probability": 0.3378653338886575,
+      "exact": {
+        "numerator": "608411",
+        "denominator": "1800750"
+      }
+    },
+    {
+      "id": "reference-10000-2-1-50-1-2-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 10000,
+        "K": 2,
+        "h": 1,
+        "r": 50,
+        "d": 1,
+        "t": 2,
+        "model": "draw-first"
+      },
+      "probability": 2.000200020002e-08,
+      "exact": {
+        "numerator": "1",
+        "denominator": "49995000"
+      }
+    },
+    {
+      "id": "reference-160-2-4-0-3-3-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 2,
+        "h": 4,
+        "r": 0,
+        "d": 3,
+        "t": 3,
+        "model": "draw-first"
+      },
+      "probability": 0.0,
+      "exact": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-160-0-4-7-3-1-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 160,
+        "K": 0,
+        "h": 4,
+        "r": 7,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 0.0,
+      "exact": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-20-20-2-2-1-2-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 20,
+        "K": 20,
+        "h": 2,
+        "r": 2,
+        "d": 1,
+        "t": 2,
+        "model": "draw-first"
+      },
+      "probability": 1.0,
+      "exact": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-20-3-0-2-3-1-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 20,
+        "K": 3,
+        "h": 0,
+        "r": 2,
+        "d": 3,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 0.40350877192982454,
+      "exact": {
+        "numerator": "23",
+        "denominator": "57"
+      }
+    },
+    {
+      "id": "reference-5-0-4-0-1-0-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 5,
+        "K": 0,
+        "h": 4,
+        "r": 0,
+        "d": 1,
+        "t": 0,
+        "model": "draw-first"
+      },
+      "probability": 1.0,
+      "exact": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-5-2-4-0-1-2-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 5,
+        "K": 2,
+        "h": 4,
+        "r": 0,
+        "d": 1,
+        "t": 2,
+        "model": "draw-first"
+      },
+      "probability": 1.0,
+      "exact": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-5-0-4-7-1-0-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 5,
+        "K": 0,
+        "h": 4,
+        "r": 7,
+        "d": 1,
+        "t": 0,
+        "model": "draw-first"
+      },
+      "probability": 1.0,
+      "exact": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "reference-5-5-4-7-1-1-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 5,
+        "K": 5,
+        "h": 4,
+        "r": 7,
+        "d": 1,
+        "t": 1,
+        "model": "draw-first"
+      },
+      "probability": 1.0,
+      "exact": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "id": "none-ignored-opponents-return-first",
+      "api": "successProbability",
+      "params": {
+        "N": 12,
+        "K": 3,
+        "h": 2,
+        "r": 2,
+        "d": 1,
+        "t": 2,
+        "model": "return-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.2048084147257701,
+      "exact": {
+        "numerator": "1363",
+        "denominator": "6655"
+      },
+      "inputNormalization": {
+        "ignoredOpponentFields": {
+          "o": 8,
+          "b": 7
+        },
+        "note": "Unused opponent fields are explicitly canonicalized to o=b=0 before public API calls."
+      }
+    },
+    {
+      "id": "none-ignored-opponents-draw-first",
+      "api": "successProbability",
+      "params": {
+        "N": 12,
+        "K": 3,
+        "h": 2,
+        "r": 2,
+        "d": 1,
+        "t": 2,
+        "model": "draw-first",
+        "opponents": "none",
+        "o": 0,
+        "b": 0
+      },
+      "probability": 0.2096969696969697,
+      "exact": {
+        "numerator": "173",
+        "denominator": "825"
+      },
+      "inputNormalization": {
+        "ignoredOpponentFields": {
+          "o": 8,
+          "b": 7
+        },
+        "note": "Unused opponent fields are explicitly canonicalized to o=b=0 before public API calls."
+      }
+    }
+  ],
+  "competitionCases": [
+    {
+      "id": "competition-return-first-ak-only-kg0-order012",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 0,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "return-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3174203620198946,
+        "farmerGood": [
+          0.0,
+          0.0
+        ],
+        "farmerAK": [
+          0.2933364094137785,
+          0.2879752997136452
+        ],
+        "bothFarmersGood": 0.0,
+        "jointProbability": 0.0,
+        "landlordAndFarmerGood": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "stateCount": 10,
+        "peakStateCount": 10,
+        "arithmetic": "exact-rational",
+        "exact": {
+          "landlordAK": {
+            "numerator": "17340568057919981826119291811488708127078285157632762490555817186098208915081255101",
+            "denominator": "54629665052278996534438225778088098952848576099292363354630883848964765008978247680"
+          },
+          "farmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "farmerAK": [
+            {
+              "numerator": "930920750198262848274367009270816863088096037964946705653765794217117893363713",
+              "denominator": "3173560186608516122600106063558039906636956901318250456293184840767094516613120"
+            },
+            {
+              "numerator": "15731994166686095113138550021074152800362865841354217109566879426642488368106175421",
+              "denominator": "54629665052278996534438225778088098952848576099292363354630883848964765008978247680"
+            }
+          ],
+          "bothFarmersGood": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "jointProbability": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "landlordAndFarmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "mass": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "competition-return-first-ak-only-kg0-order120",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 0,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "return-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3067745043885743,
+        "farmerGood": [
+          0.0,
+          0.0
+        ],
+        "farmerAK": [
+          0.29878825904249995,
+          0.2933364094137785
+        ],
+        "bothFarmersGood": 0.0,
+        "jointProbability": 0.0,
+        "landlordAndFarmerGood": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "stateCount": 10,
+        "peakStateCount": 10,
+        "arithmetic": "exact-rational",
+        "exact": {
+          "landlordAK": {
+            "numerator": "23211895320397099038143766274865672162653870943907657480744188889041871646698931",
+            "denominator": "75664356028087252817781476146936425142449551384061445089516459624604937685565440"
+          },
+          "farmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "farmerAK": [
+            {
+              "numerator": "495759423034166802329924475081406833208311452421096815405290810000331086909",
+              "denominator": "1659233279858060015301554233299776876945080289988628680529723688097121566720"
+            },
+            {
+              "numerator": "930920750198262848274367009270816863088096037964946705653765794217117893363713",
+              "denominator": "3173560186608516122600106063558039906636956901318250456293184840767094516613120"
+            }
+          ],
+          "bothFarmersGood": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "jointProbability": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "landlordAndFarmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "mass": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "competition-return-first-defense-only-kg19-order012",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "return-first",
+        "farmerPolicy": "defense-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3602184206000763,
+        "farmerGood": [
+          0.42949525168740543,
+          0.42666024673790465
+        ],
+        "farmerAK": [
+          0.035864789831120535,
+          0.03594016380405213
+        ],
+        "bothFarmersGood": 0.1672630806145529,
+        "jointProbability": 0.06099084365769575,
+        "landlordAndFarmerGood": [
+          0.15560142209721856,
+          0.15457738851584724
+        ],
+        "mass": 0.9999999999999998,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-defense-only-kg19-order120",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "return-first",
+        "farmerPolicy": "defense-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3604672579147144,
+        "farmerGood": [
+          0.4293708521209125,
+          0.42653694712880746
+        ],
+        "farmerAK": [
+          0.03659439071556298,
+          0.03667031852817617
+        ],
+        "bothFarmersGood": 0.16715919690310665,
+        "jointProbability": 0.06099298950559398,
+        "landlordAndFarmerGood": [
+          0.15566072036866174,
+          0.15463651941114656
+        ],
+        "mass": 0.9999999999999998,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-defense-or-ak-kg19-order012",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "return-first",
+        "farmerPolicy": "defense-or-ak",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3242287827655093,
+        "farmerGood": [
+          0.3726726741095965,
+          0.3714956546520794
+        ],
+        "farmerAK": [
+          0.24050035896646524,
+          0.2375288092337453
+        ],
+        "bothFarmersGood": 0.12333753814674145,
+        "jointProbability": 0.047368854386083924,
+        "landlordAndFarmerGood": [
+          0.13093426729127045,
+          0.13036434398668653
+        ],
+        "mass": 0.9999999999999999,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-defense-or-ak-kg19-order120",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "return-first",
+        "farmerPolicy": "defense-or-ak",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3158861866183419,
+        "farmerGood": [
+          0.3716198845203398,
+          0.3704734396001161
+        ],
+        "farmerAK": [
+          0.2448302077533562,
+          0.24180388097221003
+        ],
+        "bothFarmersGood": 0.1225659215337608,
+        "jointProbability": 0.046488403136370426,
+        "landlordAndFarmerGood": [
+          0.12803604764484677,
+          0.12748759857949532
+        ],
+        "mass": 0.9999999999999998,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-ak-only-kg19-order012",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "return-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3174203620198945,
+        "farmerGood": [
+          0.061483935903640465,
+          0.06166231202780811
+        ],
+        "farmerAK": [
+          0.2933364094137784,
+          0.2879752997136452
+        ],
+        "bothFarmersGood": 0.0031529438885098825,
+        "jointProbability": 0.0011278418474567466,
+        "landlordAndFarmerGood": [
+          0.02069899012178867,
+          0.02074087497092538
+        ],
+        "mass": 0.9999999999999998,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-ak-only-kg19-order120",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "return-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.30677450438857423,
+        "farmerGood": [
+          0.061302446710901376,
+          0.06148393590364047
+        ],
+        "farmerAK": [
+          0.2987882590424999,
+          0.2933364094137784
+        ],
+        "bothFarmersGood": 0.003133367036309629,
+        "jointProbability": 0.0010867864040280267,
+        "landlordAndFarmerGood": [
+          0.01997775018639255,
+          0.020018873955142538
+        ],
+        "mass": 0.9999999999999998,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-ak-only-kg0-order012-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 0,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "return-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.32904140087623956,
+        "farmerGood": [
+          0.0,
+          0.0
+        ],
+        "farmerAK": [
+          0.17418260388840937,
+          0.17117194660409285
+        ],
+        "bothFarmersGood": 0.0,
+        "jointProbability": 0.0,
+        "landlordAndFarmerGood": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "stateCount": 10,
+        "peakStateCount": 10,
+        "arithmetic": "exact-rational",
+        "exact": {
+          "landlordAK": {
+            "numerator": "127471614350973703425620782019543989353318854683551",
+            "denominator": "387402965133007298465202143832215870301512145117184"
+          },
+          "farmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "farmerAK": [
+            {
+              "numerator": "433935310028583760639400908925889",
+              "denominator": "2491266638237798791240312205035520"
+            },
+            {
+              "numerator": "2446883800348016714130694055026139711",
+              "denominator": "14294887970208489464136911432493813760"
+            }
+          ],
+          "bothFarmersGood": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "jointProbability": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "landlordAndFarmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "mass": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "competition-return-first-ak-only-kg0-order120-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 0,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "return-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3235862010178799,
+        "farmerGood": [
+          0.0,
+          0.0
+        ],
+        "farmerAK": [
+          0.17726196644472425,
+          0.17418260388840937
+        ],
+        "bothFarmersGood": 0.0,
+        "jointProbability": 0.0,
+        "landlordAndFarmerGood": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "stateCount": 10,
+        "peakStateCount": 10,
+        "arithmetic": "exact-rational",
+        "exact": {
+          "landlordAK": {
+            "numerator": "626791268752260044546599340725302655713163674775051",
+            "denominator": "1937014825665036492326010719161079351507560725585920"
+          },
+          "farmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "farmerAK": [
+            {
+              "numerator": "15392360516980470669087877491",
+              "denominator": "86833971357190616634378257408"
+            },
+            {
+              "numerator": "433935310028583760639400908925889",
+              "denominator": "2491266638237798791240312205035520"
+            }
+          ],
+          "bothFarmersGood": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "jointProbability": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "landlordAndFarmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "mass": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "competition-return-first-defense-only-kg19-order012-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "return-first",
+        "farmerPolicy": "defense-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3595307802997398,
+        "farmerGood": [
+          0.24865867738226677,
+          0.24684752270886312
+        ],
+        "farmerAK": [
+          0.04236660168364994,
+          0.04244294991276415
+        ],
+        "bothFarmersGood": 0.0537735024071107,
+        "jointProbability": 0.019643089958268075,
+        "landlordAndFarmerGood": [
+          0.0900858158714386,
+          0.08943051429819453
+        ],
+        "mass": 0.9999999999999999,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-defense-only-kg19-order120-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "return-first",
+        "farmerPolicy": "defense-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.35947803108385773,
+        "farmerGood": [
+          0.24857081991736069,
+          0.2467611458559115
+        ],
+        "farmerAK": [
+          0.04331824050708628,
+          0.04339569965748202
+        ],
+        "bothFarmersGood": 0.05373391473478623,
+        "jointProbability": 0.019630903264029102,
+        "landlordAndFarmerGood": [
+          0.0900513186415005,
+          0.0893968422921128
+        ],
+        "mass": 0.9999999999999999,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-defense-or-ak-kg19-order012-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "return-first",
+        "farmerPolicy": "defense-or-ak",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3325453306285157,
+        "farmerGood": [
+          0.2319006575060642,
+          0.23063620751762706
+        ],
+        "farmerAK": [
+          0.15806312112684856,
+          0.15586381915300354
+        ],
+        "bothFarmersGood": 0.04653804846907446,
+        "jointProbability": 0.017295327938629562,
+        "landlordAndFarmerGood": [
+          0.08139278797685094,
+          0.08089358426145592
+        ],
+        "mass": 0.9999999999999999,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-defense-or-ak-kg19-order120-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "return-first",
+        "farmerPolicy": "defense-or-ak",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.32779353956614016,
+        "farmerGood": [
+          0.23161948996419346,
+          0.23036493939027552
+        ],
+        "farmerAK": [
+          0.16075131065634415,
+          0.15850132354105514
+        ],
+        "bothFarmersGood": 0.046418701841577696,
+        "jointProbability": 0.017139026557521784,
+        "landlordAndFarmerGood": [
+          0.08044256609350692,
+          0.07995190123556863
+        ],
+        "mass": 0.9999999999999999,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-ak-only-kg19-order012-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "return-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3290414008762395,
+        "farmerGood": [
+          0.06541412154493123,
+          0.06551430451391675
+        ],
+        "farmerAK": [
+          0.17418260388840937,
+          0.17117194660409282
+        ],
+        "bothFarmersGood": 0.0035913220518452612,
+        "jointProbability": 0.0012704955781032534,
+        "landlordAndFarmerGood": [
+          0.022306098935857027,
+          0.022327236085677042
+        ],
+        "mass": 0.9999999999999998,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-return-first-ak-only-kg19-order120-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "return-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3235862010178798,
+        "farmerGood": [
+          0.06531160737244467,
+          0.06541412154493123
+        ],
+        "farmerAK": [
+          0.17726196644472422,
+          0.17418260388840937
+        ],
+        "bothFarmersGood": 0.003579673010481262,
+        "jointProbability": 0.0012472681415949263,
+        "landlordAndFarmerGood": [
+          0.02191817220310373,
+          0.02193939898548521
+        ],
+        "mass": 0.9999999999999999,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-ak-only-kg0-order012",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 0,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.32206054663362177,
+        "farmerGood": [
+          0.0,
+          0.0
+        ],
+        "farmerAK": [
+          0.29805017685763807,
+          0.2924582850759557
+        ],
+        "bothFarmersGood": 0.0,
+        "jointProbability": 0.0,
+        "landlordAndFarmerGood": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "stateCount": 10,
+        "peakStateCount": 10,
+        "arithmetic": "exact-rational",
+        "exact": {
+          "landlordAK": {
+            "numerator": "54669931203636874877236095561849124977712373917096654944827786353749463",
+            "denominator": "169750476347013563903385715113740707648125496246510919876652919915887468"
+          },
+          "farmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "farmerAK": [
+            {
+              "numerator": "153923445876415923781983527269193822529321705946118579003355668099",
+              "denominator": "516434673850022814037448223922223506361409238257223964925294153720"
+            },
+            {
+              "numerator": "18255169407344797317708732214340729564973110994508086681369010811349",
+              "denominator": "62419737579339424123326241998066081135548996597356469893970553379624"
+            }
+          ],
+          "bothFarmersGood": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "jointProbability": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "landlordAndFarmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "mass": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "competition-draw-first-ak-only-kg0-order120",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 0,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.31095396356496396,
+        "farmerGood": [
+          0.0,
+          0.0
+        ],
+        "farmerAK": [
+          0.3037378840630654,
+          0.29805017685763807
+        ],
+        "bothFarmersGood": 0.0,
+        "jointProbability": 0.0,
+        "landlordAndFarmerGood": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "stateCount": 10,
+        "peakStateCount": 10,
+        "arithmetic": "exact-rational",
+        "exact": {
+          "landlordAK": {
+            "numerator": "175948611457148432434163661656910273469859587377378299493839476125405021",
+            "denominator": "565834921156711879677952383712469025493751654155036399588843066386291560"
+          },
+          "farmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "farmerAK": [
+            {
+              "numerator": "43260004162163599946251216226468619947815351589465508321545183",
+              "denominator": "142425447835086269729025985637678848968949045299841137596606220"
+            },
+            {
+              "numerator": "153923445876415923781983527269193822529321705946118579003355668099",
+              "denominator": "516434673850022814037448223922223506361409238257223964925294153720"
+            }
+          ],
+          "bothFarmersGood": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "jointProbability": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "landlordAndFarmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "mass": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "competition-draw-first-defense-only-kg19-order012",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "defense-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.36647550610370994,
+        "farmerGood": [
+          0.43285484221256365,
+          0.429947374285632
+        ],
+        "farmerAK": [
+          0.03565088638086085,
+          0.035727407097088666
+        ],
+        "bothFarmersGood": 0.16994201985508256,
+        "jointProbability": 0.0630353503871532,
+        "landlordAndFarmerGood": [
+          0.15953134650701487,
+          0.1584629767802553
+        ],
+        "mass": 1.0000000000000004,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-defense-only-kg19-order120",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "defense-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.36673059929182555,
+        "farmerGood": [
+          0.4327266322041401,
+          0.4298203017187185
+        ],
+        "farmerAK": [
+          0.03639382771480379,
+          0.03647089027689528
+        ],
+        "bothFarmersGood": 0.16983392679951503,
+        "jointProbability": 0.06303670723822274,
+        "landlordAndFarmerGood": [
+          0.1595917193401099,
+          0.15852317001143165
+        ],
+        "mass": 1.0000000000000004,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-defense-or-ak-kg19-order012",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "defense-or-ak",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.32914643149251005,
+        "farmerGood": [
+          0.37460394666034,
+          0.3734304718141178
+        ],
+        "farmerAK": [
+          0.24395365607837002,
+          0.2408640969028224
+        ],
+        "bothFarmersGood": 0.12456673961477265,
+        "jointProbability": 0.04867567387149517,
+        "landlordAndFarmerGood": [
+          0.13374770613715292,
+          0.13316341982127824
+        ],
+        "mass": 1.0000000000000002,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-defense-or-ak-kg19-order120",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "defense-or-ak",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.32045411442318916,
+        "farmerGood": [
+          0.37349277208289827,
+          0.3723520900348503
+        ],
+        "farmerAK": [
+          0.24846747231403785,
+          0.2453199828030086
+        ],
+        "bothFarmersGood": 0.12374736808212279,
+        "jointProbability": 0.04774093725847559,
+        "landlordAndFarmerGood": [
+          0.1307025112026334,
+          0.1301411155088197
+        ],
+        "mass": 1.0000000000000002,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-ak-only-kg19-order012",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3220605466336218,
+        "farmerGood": [
+          0.061327255880955917,
+          0.06151337811800296
+        ],
+        "farmerAK": [
+          0.2980501768576381,
+          0.2924582850759558
+        ],
+        "bothFarmersGood": 0.0031361427184865135,
+        "jointProbability": 0.0011398913647164234,
+        "landlordAndFarmerGood": [
+          0.02096380516093974,
+          0.021008454363591486
+        ],
+        "mass": 1.0000000000000002,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-ak-only-kg19-order120",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          7,
+          7
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.31095396356496396,
+        "farmerGood": [
+          0.06113784038143966,
+          0.06132725588095591
+        ],
+        "farmerAK": [
+          0.3037378840630654,
+          0.2980501768576381
+        ],
+        "bothFarmersGood": 0.0031157662100758086,
+        "jointProbability": 0.0010971766688060971,
+        "landlordAndFarmerGood": [
+          0.020212346723726207,
+          0.020256155642791113
+        ],
+        "mass": 1.0000000000000002,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-ak-only-kg0-order012-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 0,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.33402060980884685,
+        "farmerGood": [
+          0.0,
+          0.0
+        ],
+        "farmerAK": [
+          0.1771084819192775,
+          0.17394870951840863
+        ],
+        "bothFarmersGood": 0.0,
+        "jointProbability": 0.0,
+        "landlordAndFarmerGood": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "stateCount": 10,
+        "peakStateCount": 10,
+        "arithmetic": "exact-rational",
+        "exact": {
+          "landlordAK": {
+            "numerator": "485737723917325681540350087507480559323552055",
+            "denominator": "1454214828825393202653728274223519827818947308"
+          },
+          "farmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "farmerAK": [
+            {
+              "numerator": "1368375328157717752773223",
+              "denominator": "7726198730456037151430040"
+            },
+            {
+              "numerator": "8609332887637103891730840453",
+              "denominator": "49493513987386010256250740904"
+            }
+          ],
+          "bothFarmersGood": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "jointProbability": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "landlordAndFarmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "mass": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "competition-draw-first-ak-only-kg0-order120-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 0,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3283059221611921,
+        "farmerGood": [
+          0.0,
+          0.0
+        ],
+        "farmerAK": [
+          0.1803420525632023,
+          0.1771084819192775
+        ],
+        "bothFarmersGood": 0.0,
+        "jointProbability": 0.0,
+        "landlordAndFarmerGood": [
+          0.0,
+          0.0
+        ],
+        "mass": 1.0,
+        "stateCount": 10,
+        "peakStateCount": 10,
+        "arithmetic": "exact-rational",
+        "exact": {
+          "landlordAK": {
+            "numerator": "1591424467993335973447836181251995946902880381",
+            "denominator": "4847382762751310675512427580745066092729824360"
+          },
+          "farmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "farmerAK": [
+            {
+              "numerator": "20366244481733983609583",
+              "denominator": "112931200417586864044620"
+            },
+            {
+              "numerator": "1368375328157717752773223",
+              "denominator": "7726198730456037151430040"
+            }
+          ],
+          "bothFarmersGood": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "jointProbability": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "landlordAndFarmerGood": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "mass": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "competition-draw-first-defense-only-kg19-order012-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "defense-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.36577148273515203,
+        "farmerGood": [
+          0.2506552489985595,
+          0.24877816797669233
+        ],
+        "farmerAK": [
+          0.04220545133084349,
+          0.04228368374688635
+        ],
+        "bothFarmersGood": 0.054628796104593105,
+        "jointProbability": 0.02029922516806922,
+        "landlordAndFarmerGood": [
+          0.092379177120614,
+          0.09168826964236167
+        ],
+        "mass": 1.0000000000000002,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-defense-only-kg19-order120-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "defense-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3657150047209611,
+        "farmerGood": [
+          0.25056365109230283,
+          0.24868813582347457
+        ],
+        "farmerAK": [
+          0.043178829108151816,
+          0.04325815812573827
+        ],
+        "bothFarmersGood": 0.054587166226833274,
+        "jointProbability": 0.020285919550687568,
+        "landlordAndFarmerGood": [
+          0.0923419199217744,
+          0.09165189819207059
+        ],
+        "mass": 1.0000000000000002,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-defense-or-ak-kg19-order012-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "defense-or-ak",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.33768340845138484,
+        "farmerGood": [
+          0.2334708020769373,
+          0.2321691725344322
+        ],
+        "farmerAK": [
+          0.16053782667858937,
+          0.15823445936380226
+        ],
+        "bothFarmersGood": 0.047152101283786226,
+        "jointProbability": 0.017821514582165566,
+        "landlordAndFarmerGood": [
+          0.0832707142301593,
+          0.08274747309882353
+        ],
+        "mass": 1.0000000000000002,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-defense-or-ak-kg19-order120-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "defense-or-ak",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3327089694875147,
+        "farmerGood": [
+          0.23317261358486754,
+          0.23188172739593862
+        ],
+        "farmerAK": [
+          0.1633590678163446,
+          0.16100134966960106
+        ],
+        "bothFarmersGood": 0.0470246178780843,
+        "jointProbability": 0.017654617107830298,
+        "landlordAndFarmerGood": [
+          0.0822668009982169,
+          0.0817528220769305
+        ],
+        "mass": 1.0000000000000002,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-ak-only-kg19-order012-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.3340206098088469,
+        "farmerGood": [
+          0.0653167961638501,
+          0.06542198000245827
+        ],
+        "farmerAK": [
+          0.17710848191927753,
+          0.17394870951840863
+        ],
+        "bothFarmersGood": 0.0035803982517755334,
+        "jointProbability": 0.0012870949640423717,
+        "landlordAndFarmerGood": [
+          0.022621346208495575,
+          0.0226439671366675
+        ],
+        "mass": 1.0000000000000002,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    },
+    {
+      "id": "competition-draw-first-ak-only-kg19-order120-budget733",
+      "api": "multiPlayerRace",
+      "params": {
+        "N": 160,
+        "KA": 2,
+        "KG": 19,
+        "h": 4,
+        "refreshes": [
+          7,
+          3,
+          3
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ],
+        "model": "draw-first",
+        "farmerPolicy": "ak-only",
+        "d": 3
+      },
+      "results": {
+        "landlordAK": 0.32830592216119214,
+        "farmerGood": [
+          0.06520910572702784,
+          0.0653167961638501
+        ],
+        "farmerAK": [
+          0.1803420525632023,
+          0.17710848191927753
+        ],
+        "bothFarmersGood": 0.003568177180904045,
+        "jointProbability": 0.001262766563816122,
+        "landlordAndFarmerGood": [
+          0.022214997775176014,
+          0.022237715384952676
+        ],
+        "mass": 1.0000000000000002,
+        "stateCount": 890,
+        "peakStateCount": 890,
+        "arithmetic": "independent-float-finite-state"
+      }
+    }
+  ],
+  "verification": {
+    "smallDeckExhaustive": [
+      {
+        "api": "successProbability",
+        "params": {
+          "N": 6,
+          "K": 2,
+          "h": 2,
+          "r": 2,
+          "d": 1,
+          "t": 2,
+          "model": "return-first"
+        },
+        "probability": 0.3031111111111111,
+        "exact": {
+          "numerator": "341",
+          "denominator": "1125"
+        },
+        "labeledEnumerationMatches": true
+      },
+      {
+        "api": "farmerProbability",
+        "params": {
+          "N": 6,
+          "P": 2,
+          "W": 1,
+          "h": 2,
+          "r": 1,
+          "event": "union",
+          "model": "return-first"
+        },
+        "probability": 0.36,
+        "exact": {
+          "numerator": "9",
+          "denominator": "25"
+        },
+        "labeledEnumerationMatches": true
+      },
+      {
+        "api": "farmerProbability",
+        "params": {
+          "N": 6,
+          "P": 2,
+          "W": 1,
+          "h": 2,
+          "r": 1,
+          "event": "same-kind",
+          "model": "return-first"
+        },
+        "probability": 0.1288888888888889,
+        "exact": {
+          "numerator": "29",
+          "denominator": "225"
+        },
+        "labeledEnumerationMatches": true
+      },
+      {
+        "api": "farmerProbability",
+        "params": {
+          "N": 6,
+          "P": 2,
+          "W": 1,
+          "h": 2,
+          "r": 1,
+          "event": "one-each",
+          "model": "return-first"
+        },
+        "probability": 0.24888888888888888,
+        "exact": {
+          "numerator": "56",
+          "denominator": "225"
+        },
+        "labeledEnumerationMatches": true
+      },
+      {
+        "api": "multiPlayerRace",
+        "params": {
+          "N": 6,
+          "KA": 2,
+          "KG": 1,
+          "h": 1,
+          "refreshes": [
+            1,
+            1,
+            1
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "model": "return-first",
+          "farmerPolicy": "defense-or-ak",
+          "d": 1
+        },
+        "landlordAK": 0.5875,
+        "exact": {
+          "numerator": "47",
+          "denominator": "80"
+        },
+        "results": {
+          "landlordAK": 0.5875,
+          "farmerGood": [
+            0.0,
+            0.0
+          ],
+          "farmerAK": [
+            0.5333333333333333,
+            0.49583333333333335
+          ],
+          "bothFarmersGood": 0.0,
+          "jointProbability": 0.0,
+          "landlordAndFarmerGood": [
+            0.0,
+            0.0
+          ],
+          "mass": 1.0,
+          "stateCount": 19,
+          "peakStateCount": 19,
+          "arithmetic": "exact-rational",
+          "exact": {
+            "landlordAK": {
+              "numerator": "47",
+              "denominator": "80"
+            },
+            "farmerGood": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "farmerAK": [
+              {
+                "numerator": "8",
+                "denominator": "15"
+              },
+              {
+                "numerator": "119",
+                "denominator": "240"
+              }
+            ],
+            "bothFarmersGood": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "jointProbability": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "landlordAndFarmerGood": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "mass": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "labeledEnumerationMatches": true,
+        "floatMaxError": 0.0
+      },
+      {
+        "api": "multiPlayerRace",
+        "params": {
+          "N": 8,
+          "KA": 1,
+          "KG": 4,
+          "h": 2,
+          "refreshes": [
+            0,
+            1,
+            1
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "model": "return-first",
+          "farmerPolicy": "defense-or-ak",
+          "d": 1
+        },
+        "results": {
+          "landlordAK": 0.3,
+          "farmerGood": [
+            0.30714285714285716,
+            0.30158730158730157
+          ],
+          "farmerAK": [
+            0.3392857142857143,
+            0.3107142857142857
+          ],
+          "bothFarmersGood": 0.03333333333333333,
+          "jointProbability": 0.02738095238095238,
+          "landlordAndFarmerGood": [
+            0.13452380952380952,
+            0.125
+          ],
+          "mass": 1.0,
+          "stateCount": 52,
+          "peakStateCount": 52,
+          "arithmetic": "exact-rational",
+          "exact": {
+            "landlordAK": {
+              "numerator": "3",
+              "denominator": "10"
+            },
+            "farmerGood": [
+              {
+                "numerator": "43",
+                "denominator": "140"
+              },
+              {
+                "numerator": "19",
+                "denominator": "63"
+              }
+            ],
+            "farmerAK": [
+              {
+                "numerator": "19",
+                "denominator": "56"
+              },
+              {
+                "numerator": "87",
+                "denominator": "280"
+              }
+            ],
+            "bothFarmersGood": {
+              "numerator": "1",
+              "denominator": "30"
+            },
+            "jointProbability": {
+              "numerator": "23",
+              "denominator": "840"
+            },
+            "landlordAndFarmerGood": [
+              {
+                "numerator": "113",
+                "denominator": "840"
+              },
+              {
+                "numerator": "1",
+                "denominator": "8"
+              }
+            ],
+            "mass": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "labeledEnumerationMatches": true,
+        "floatMaxError": 1.1102230246251565e-16
+      },
+      {
+        "api": "successProbability",
+        "params": {
+          "N": 6,
+          "K": 2,
+          "h": 2,
+          "r": 2,
+          "d": 1,
+          "t": 2,
+          "model": "draw-first"
+        },
+        "probability": 0.3111111111111111,
+        "exact": {
+          "numerator": "14",
+          "denominator": "45"
+        },
+        "labeledEnumerationMatches": true
+      },
+      {
+        "api": "farmerProbability",
+        "params": {
+          "N": 6,
+          "P": 2,
+          "W": 1,
+          "h": 2,
+          "r": 1,
+          "event": "union",
+          "model": "draw-first"
+        },
+        "probability": 0.4,
+        "exact": {
+          "numerator": "2",
+          "denominator": "5"
+        },
+        "labeledEnumerationMatches": true
+      },
+      {
+        "api": "farmerProbability",
+        "params": {
+          "N": 6,
+          "P": 2,
+          "W": 1,
+          "h": 2,
+          "r": 1,
+          "event": "same-kind",
+          "model": "draw-first"
+        },
+        "probability": 0.13333333333333333,
+        "exact": {
+          "numerator": "2",
+          "denominator": "15"
+        },
+        "labeledEnumerationMatches": true
+      },
+      {
+        "api": "farmerProbability",
+        "params": {
+          "N": 6,
+          "P": 2,
+          "W": 1,
+          "h": 2,
+          "r": 1,
+          "event": "one-each",
+          "model": "draw-first"
+        },
+        "probability": 0.26666666666666666,
+        "exact": {
+          "numerator": "4",
+          "denominator": "15"
+        },
+        "labeledEnumerationMatches": true
+      },
+      {
+        "api": "multiPlayerRace",
+        "params": {
+          "N": 6,
+          "KA": 2,
+          "KG": 1,
+          "h": 1,
+          "refreshes": [
+            1,
+            1,
+            1
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "model": "draw-first",
+          "farmerPolicy": "defense-or-ak",
+          "d": 1
+        },
+        "landlordAK": 0.5753086419753086,
+        "exact": {
+          "numerator": "233",
+          "denominator": "405"
+        },
+        "results": {
+          "landlordAK": 0.5753086419753086,
+          "farmerGood": [
+            0.0,
+            0.0
+          ],
+          "farmerAK": [
+            0.6,
+            0.5333333333333333
+          ],
+          "bothFarmersGood": 0.0,
+          "jointProbability": 0.0,
+          "landlordAndFarmerGood": [
+            0.0,
+            0.0
+          ],
+          "mass": 1.0,
+          "stateCount": 19,
+          "peakStateCount": 19,
+          "arithmetic": "exact-rational",
+          "exact": {
+            "landlordAK": {
+              "numerator": "233",
+              "denominator": "405"
+            },
+            "farmerGood": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "farmerAK": [
+              {
+                "numerator": "3",
+                "denominator": "5"
+              },
+              {
+                "numerator": "8",
+                "denominator": "15"
+              }
+            ],
+            "bothFarmersGood": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "jointProbability": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "landlordAndFarmerGood": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "mass": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "labeledEnumerationMatches": true,
+        "floatMaxError": 1.1102230246251565e-16
+      },
+      {
+        "api": "multiPlayerRace",
+        "params": {
+          "N": 8,
+          "KA": 1,
+          "KG": 4,
+          "h": 2,
+          "refreshes": [
+            0,
+            1,
+            1
+          ],
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "model": "draw-first",
+          "farmerPolicy": "defense-or-ak",
+          "d": 1
+        },
+        "results": {
+          "landlordAK": 0.25357142857142856,
+          "farmerGood": [
+            0.34285714285714286,
+            0.2857142857142857
+          ],
+          "farmerAK": [
+            0.42857142857142855,
+            0.3142857142857143
+          ],
+          "bothFarmersGood": 0.02857142857142857,
+          "jointProbability": 0.025,
+          "landlordAndFarmerGood": [
+            0.1392857142857143,
+            0.08214285714285714
+          ],
+          "mass": 1.0,
+          "stateCount": 27,
+          "peakStateCount": 52,
+          "arithmetic": "exact-rational",
+          "exact": {
+            "landlordAK": {
+              "numerator": "71",
+              "denominator": "280"
+            },
+            "farmerGood": [
+              {
+                "numerator": "12",
+                "denominator": "35"
+              },
+              {
+                "numerator": "2",
+                "denominator": "7"
+              }
+            ],
+            "farmerAK": [
+              {
+                "numerator": "3",
+                "denominator": "7"
+              },
+              {
+                "numerator": "11",
+                "denominator": "35"
+              }
+            ],
+            "bothFarmersGood": {
+              "numerator": "1",
+              "denominator": "35"
+            },
+            "jointProbability": {
+              "numerator": "1",
+              "denominator": "40"
+            },
+            "landlordAndFarmerGood": [
+              {
+                "numerator": "39",
+                "denominator": "280"
+              },
+              {
+                "numerator": "23",
+                "denominator": "280"
+              }
+            ],
+            "mass": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          }
+        },
+        "labeledEnumerationMatches": true,
+        "floatMaxError": 0.0
+      }
+    ],
+    "monteCarlo": [
+      {
+        "caseId": "ak-160-return-first-r7",
+        "seed": 20261124,
+        "trials": 100000,
+        "method": "physical-labeled-cards-without-replacement",
+        "interpretation": "seeded model experiment; not server measurements",
+        "outcomes": {
+          "success": {
+            "count": 35899,
+            "estimate": 0.35899,
+            "wilson95": [
+              0.35602228561241595,
+              0.3619685476535947
+            ],
+            "theory": 0.35939217592338524,
+            "theoryInsideWilson95": true
+          }
+        }
+      },
+      {
+        "caseId": "ak-160-draw-first-r7",
+        "seed": 20261124,
+        "trials": 100000,
+        "method": "physical-labeled-cards-without-replacement",
+        "interpretation": "seeded model experiment; not server measurements",
+        "outcomes": {
+          "success": {
+            "count": 36477,
+            "estimate": 0.36477,
+            "wilson95": [
+              0.3617917672696637,
+              0.36775862194076553
+            ],
+            "theory": 0.36530133800884385,
+            "theoryInsideWilson95": true
+          }
+        }
+      },
+      {
+        "caseId": "farmer-union-return-first-r7",
+        "seed": 20261124,
+        "trials": 100000,
+        "method": "physical-labeled-cards-without-replacement",
+        "interpretation": "seeded model experiment; not server measurements",
+        "outcomes": {
+          "success": {
+            "count": 43617,
+            "estimate": 0.43617,
+            "wilson95": [
+              0.43309889065081525,
+              0.43924601316713724
+            ],
+            "theory": 0.4381569606526582,
+            "theoryInsideWilson95": true
+          }
+        }
+      },
+      {
+        "caseId": "farmer-union-draw-first-r7",
+        "seed": 20261124,
+        "trials": 100000,
+        "method": "physical-labeled-cards-without-replacement",
+        "interpretation": "seeded model experiment; not server measurements",
+        "outcomes": {
+          "success": {
+            "count": 44020,
+            "estimate": 0.4402,
+            "wilson95": [
+              0.43712562412909506,
+              0.44327897007916994
+            ],
+            "theory": 0.44158208288034034,
+            "theoryInsideWilson95": true
+          }
+        }
+      },
+      {
+        "caseId": "competition-return-first-defense-or-ak-kg19-order012",
+        "seed": 20261124,
+        "trials": 100000,
+        "method": "physical-labeled-cards-without-replacement",
+        "interpretation": "seeded model experiment; not server measurements",
+        "outcomes": {
+          "landlordAK": {
+            "count": 32159,
+            "estimate": 0.32159,
+            "wilson95": [
+              0.3187019213638338,
+              0.32449178520299815
+            ],
+            "theory": 0.3242287827655093,
+            "theoryInsideWilson95": true
+          },
+          "farmer1Good": {
+            "count": 37272,
+            "estimate": 0.37272,
+            "wilson95": [
+              0.36972805722613994,
+              0.37572172121579933
+            ],
+            "theory": 0.3726726741095965,
+            "theoryInsideWilson95": true
+          },
+          "farmer2Good": {
+            "count": 36966,
+            "estimate": 0.36966,
+            "wilson95": [
+              0.3666732311299411,
+              0.37265678240024713
+            ],
+            "theory": 0.3714956546520794,
+            "theoryInsideWilson95": true
+          },
+          "bothFarmersGood": {
+            "count": 12252,
+            "estimate": 0.12252,
+            "wilson95": [
+              0.12050226992937267,
+              0.12456673043410306
+            ],
+            "theory": 0.12333753814674145,
+            "theoryInsideWilson95": true
+          },
+          "jointProbability": {
+            "count": 4672,
+            "estimate": 0.04672,
+            "wilson95": [
+              0.045429315091214985,
+              0.048045508700128296
+            ],
+            "theory": 0.047368854386083924,
+            "theoryInsideWilson95": true
+          }
+        }
+      },
+      {
+        "caseId": "competition-draw-first-defense-or-ak-kg19-order012",
+        "seed": 20261124,
+        "trials": 100000,
+        "method": "physical-labeled-cards-without-replacement",
+        "interpretation": "seeded model experiment; not server measurements",
+        "outcomes": {
+          "landlordAK": {
+            "count": 32722,
+            "estimate": 0.32722,
+            "wilson95": [
+              0.32431861736562967,
+              0.3301346566695546
+            ],
+            "theory": 0.32914643149251005,
+            "theoryInsideWilson95": true
+          },
+          "farmer1Good": {
+            "count": 37272,
+            "estimate": 0.37272,
+            "wilson95": [
+              0.36972805722613994,
+              0.37572172121579933
+            ],
+            "theory": 0.37460394666034,
+            "theoryInsideWilson95": true
+          },
+          "farmer2Good": {
+            "count": 37484,
+            "estimate": 0.37484,
+            "wilson95": [
+              0.3718445479849921,
+              0.37784506758534975
+            ],
+            "theory": 0.3734304718141178,
+            "theoryInsideWilson95": true
+          },
+          "bothFarmersGood": {
+            "count": 12412,
+            "estimate": 0.12412,
+            "wilson95": [
+              0.12209084867771879,
+              0.12617802876379666
+            ],
+            "theory": 0.12456673961477265,
+            "theoryInsideWilson95": true
+          },
+          "jointProbability": {
+            "count": 4842,
+            "estimate": 0.04842,
+            "wilson95": [
+              0.04710685630352131,
+              0.0497678368832392
+            ],
+            "theory": 0.04867567387149517,
+            "theoryInsideWilson95": true
+          }
+        }
+      }
+    ]
+  }
+}

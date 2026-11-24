@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>三国杀刷牌概率分析</title>
+  <meta name="description" content="独立、非官方的三国杀刷牌概率研究。区分两种刷新数学假设，计算最终持牌事件，并提供可复现推导与交互计算器。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+      svg: { fontCache: 'local' },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+  <script id="probability-module" defer src="assets/probability.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="site-name" href="#main">三国杀刷牌概率分析</a>
+      <div class="header-tools">
+        <span class="independent">独立研究 · 非官方</span>
+        <label class="visually-hidden" for="theme-select">页面主题</label>
+        <select id="theme-select" aria-label="页面主题">
+          <option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">移动版斗地主 · 有限牌堆的数学情景</p>
+        <h1 id="hero-title">刷七次，最后能<br class="desktop-break">留下目标牌吗？</h1>
+        <p class="hero-lead">把“看见过”与“最后持有”分开。比较旧牌放回的时序，再算保留手牌与开局补摸的成功率。</p>
+        <div class="hero-links"><a class="primary-link" href="#calculator">改变参数，自己算 <span aria-hidden="true">↗</span></a><a href="#article">阅读推导与证据</a></div>
+      </div>
+      <div class="hand-detail" aria-hidden="true">
+        <div class="abstract-hand">
+          <span class="abstract-card"><span>A</span><span class="card-mark">◇</span><small>目标</small></span>
+          <span class="abstract-card"><span>B</span><span class="card-mark">＋</span><small>手牌</small></span>
+          <span class="abstract-card"><span>C</span><span class="card-mark">○</span><small>手牌</small></span>
+          <span class="abstract-card"><span>D</span><span class="card-mark">∴</span><small>手牌</small></span>
+        </div>
+        <p>4 张初始手牌<br>7 次额外刷新 = 最多 8 手牌</p>
+      </div>
+    </section>
+    <section class="headline-section" aria-labelledby="headline-title">
+      <div class="section-heading compact-heading"><h2 id="headline-title">先看三个明确的事件</h2><p>三项分别采用自身目标停刷，不能按同一最终手牌分布相加减；均非游戏实测。</p></div>
+      <div class="headline-grid">
+        <div class="headline-stat"><h3>AK 至少 1 张</h3><p class="headline-value"><span>{{AK_PERCENT}}</span><span class="percent-sign">%</span></p><p>单人模型 · 不锁定对手牌<br>保留 4 张 + 开局补摸 3 张<br>目标牌 2 张，合计持牌 ≥ 1</p></div>
+        <div class="headline-stat"><h3>桃 / 无懈合计至少 2 张</h3><p class="headline-value"><span>{{FARMER_PERCENT}}</span><span class="percent-sign">%</span></p><p>农民情景，仅看保留 4 张<br>桃 12 张 + 无懈 7 张，合计 ≥ 2</p></div>
+        <div class="headline-stat"><h3>至少 2 桃，或至少 2 无懈</h3><p class="headline-value"><span>{{SAME_KIND_PERCENT}}</span><span class="percent-sign">%</span></p><p>同种至少 2 张的并集事件<br>与“桃 / 无懈合计 ≥ 2”不同</p></div>
+      </div>
+      <p class="headline-assumptions"><strong>上方统一条件</strong> N = 160，h = 4，r = 7；旧牌先放回；不锁定对手牌；手牌已达相应目标即停，否则继续至刷新上限，再按最终持有判定。农民不补摸。牌堆数量与刷新机制均为数学假设；农民 7 次仅用于可比较情景，不代表现实刷新权限。</p>
+    </section>
+    <div class="reading-layout">
+      <aside class="contents" aria-label="页内目录">
+        <nav><p class="contents-title">本页目录</p><a href="#model-notes">模型边界</a><a href="#calculator">通用计算器</a><a href="#curve-section">两种模型的曲线</a><a href="#article">推导与来源证据</a><div id="article-toc"></div></nav>
+        <div class="source-links">
+          <a href="https://github.com/luori7hao/sanguosha-mulligan-analysis/blob/main/research/article.md" target="_blank" rel="noopener noreferrer">Markdown 原文 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/luori7hao/sanguosha-mulligan-analysis" target="_blank" rel="noopener noreferrer">代码与复现 <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+      <div class="reading-main">
+        <section id="model-notes" class="content-section" aria-labelledby="model-title">
+          <p class="eyebrow">解释数字之前</p><h2 id="model-title">放回的先后，是两种模型</h2>
+          <p>两种时序都只是<strong>待验证服务端实现的数学假设</strong>。这里比较模型后果，不判断服务器实际采用哪一种，也不验证游戏随机数质量。</p>
+          <div class="mechanisms">
+            <div><h3><span class="line-key return-first" aria-hidden="true"></span>旧牌先放回</h3><p>旧手牌回到牌堆，然后抽取新手牌。下一手可能再次抽到刚放回的牌。</p></div>
+            <div><h3><span class="line-key draw-first" aria-hidden="true"></span>先抽新牌再放回</h3><p>先从不含当前手牌的牌堆抽新手牌，然后将旧手牌放回。</p></div>
+          </div>
+          <dl class="model-definitions">
+            <div><dt>额外刷新数 r</dt><dd>初始手牌不计入刷新次数；r = 7 对应最多 8 手牌，而非 7 手牌。</dd></div>
+            <div><dt>成功事件</dt><dd>最终保留的 h 张，加上保留后的一次 d 张补摸，目标牌总数至少 t 张。丢弃过的目标牌不计。</dd></div>
+            <div><dt>停止与共享牌堆</dt><dd>每手目标牌数已达 t 即停止，否则继续至刷新上限；停止后才补摸 d 张。d &gt; 0 且 t &gt; 1 时，此策略不宣称全局最优。对手可不锁定、固定排除或均匀随机锁定，这不等同于主动刷牌竞争。</dd></div>
+          </dl>
+        </section>
+        <section id="calculator" class="content-section calculator-section" aria-labelledby="calculator-title">
+          <div class="section-heading"><div><p class="eyebrow">参数可改 · 两模型同时计算</p><h2 id="calculator-title">你的目标，换一组条件</h2></div></div>
+          <p>默认展示 AK 情景。预设仅是 N = 160 的假设牌堆；修改数值后，下方结果、曲线与表格使用同一组参数。停止策略为手牌达标即停；当 d &gt; 0 且 t &gt; 1 时，不宣称此策略全局最优。</p>
+          <form id="probability-form" novalidate>
+            <div class="preset-row"><label for="preset-select">目标预设</label><select id="preset-select" name="preset"><option value="ak">AK ≥ 1（补摸 3 张）</option><option value="peach">桃 ≥ 2（不补摸）</option><option value="nullification">无懈 ≥ 2（不补摸）</option><option value="union">合计桃 / 无懈 ≥ 2（不补摸）</option><option value="custom">自定义单类目标</option></select></div>
+            <fieldset><legend>牌堆与最终持牌</legend>
+              <div class="field-grid">
+                <div class="field"><label for="deck-size">总牌数 N</label><input id="deck-size" name="N" type="number" inputmode="numeric" min="1" max="10000" step="1" value="160" required aria-describedby="deck-hint"><small id="deck-hint">1–10000 张</small></div>
+                <div class="field"><label for="target-count">目标牌数 K</label><input id="target-count" name="K" type="number" inputmode="numeric" min="0" max="10000" step="1" value="2" required aria-describedby="target-hint"><small id="target-hint">0–N 张</small></div>
+                <div class="field"><label for="hand-size">每手张数 h</label><input id="hand-size" name="h" type="number" inputmode="numeric" min="1" max="30" step="1" value="4" required aria-describedby="hand-hint"><small id="hand-hint">1–30 张</small></div>
+                <div class="field"><label for="refresh-count">额外刷新数 r</label><input id="refresh-count" name="r" type="number" inputmode="numeric" min="0" max="50" step="1" value="7" required aria-describedby="refresh-hint"><small id="refresh-hint">0–50 次；另有初始一手</small></div>
+                <div class="field"><label for="draw-count">保留后补摸 d</label><input id="draw-count" name="d" type="number" inputmode="numeric" min="0" max="30" step="1" value="3" required aria-describedby="draw-hint"><small id="draw-hint">0–30 张；只补摸一次</small></div>
+                <div class="field"><label for="threshold">持有目标至少 t</label><input id="threshold" name="t" type="number" inputmode="numeric" min="0" max="60" step="1" value="1" required aria-describedby="threshold-hint"><small id="threshold-hint">0–(h + d) 张</small></div>
+              </div>
+            </fieldset>
+            <fieldset><legend>对手牌情景</legend>
+              <div class="opponent-grid">
+                <div class="field opponent-choice"><label for="opponents-select">对手手牌如何处理</label><select id="opponents-select" name="opponents" aria-describedby="opponents-hint"><option value="none">不锁定对手牌</option><option value="fixed">固定排除已知对手牌</option><option value="random">均匀随机锁定对手牌</option></select><small id="opponents-hint">随机锁定精确混合，不等同于对手择牌</small></div>
+                <div class="field"><label for="opponent-count">锁定张数 o</label><input id="opponent-count" name="o" type="number" inputmode="numeric" min="0" max="10000" step="1" value="0" disabled required aria-describedby="opponent-count-hint"><small id="opponent-count-hint">不锁定时忽略</small></div>
+                <div class="field"><label for="opponent-targets">其中目标牌 b</label><input id="opponent-targets" name="b" type="number" inputmode="numeric" min="0" max="10000" step="1" value="0" disabled required aria-describedby="opponent-targets-hint"><small id="opponent-targets-hint">仅固定排除时填写</small></div>
+              </div>
+            </fieldset>
+            <div id="form-errors" class="form-errors" role="alert" tabindex="-1" hidden></div>
+            <div class="form-actions"><button id="calculate-button" type="submit">计算两种模型</button><button id="cancel-button" class="quiet-button" type="button" hidden>取消计算</button><p id="calculation-status" role="status" aria-live="polite">等待数学模块计算；上方数字由构建时计算。</p></div>
+          </form>
+          <noscript><p class="notice">交互计算器需要 JavaScript。正文与上方构建时计算的结果仍可阅读，完整复现方法见仓库。</p></noscript>
+          <div id="results-region" class="results-region" aria-busy="false">
+            <div id="current-results" class="current-results" hidden><p id="result-summary" class="result-summary"></p><div class="result-pair"><div><h3><span class="line-key return-first" aria-hidden="true"></span>旧牌先放回</h3><p id="return-first-result" class="result-value"></p></div><div><h3><span class="line-key draw-first" aria-hidden="true"></span>先抽新牌再放回</h3><p id="draw-first-result" class="result-value"></p></div></div><p id="result-context" class="result-context"></p></div>
+            <section id="curve-section" class="curve-section" aria-labelledby="curve-title">
+              <div class="section-heading compact-heading"><h3 id="curve-title">多一次刷新，成功率怎样变？</h3><a href="#curve-table">看完整数据表 ↓</a></div>
+              <p id="curve-description">横轴为额外刷新数，纵轴统一 0–100%。两条线对应两种待验证的时序假设。</p>
+              <ul class="chart-legend" aria-label="曲线图例"><li><span class="line-key return-first" aria-hidden="true"></span>旧牌先放回 · 实线</li><li><span class="line-key draw-first" aria-hidden="true"></span>先抽新牌再放回 · 虚线</li></ul>
+              <div id="chart-empty" class="chart-empty">数学模块加载后，显示同一组参数的两模型曲线。不会用示意数据代替计算。</div>
+              <div id="chart-container" class="chart-container" hidden>
+                <svg id="probability-chart" role="img" viewBox="0 0 840 400" aria-labelledby="chart-svg-title chart-svg-description"><title id="chart-svg-title">最终持有目标牌的成功率</title><desc id="chart-svg-description">两模型使用共同百分比坐标；完整数值见下方数据表。</desc></svg>
+                <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+                <div class="chart-controls"><label for="chart-refresh">读取第几次额外刷新</label><input id="chart-refresh" type="range" min="0" max="7" step="1" value="7" aria-describedby="chart-keyboard-hint chart-readout"><output id="chart-refresh-value" for="chart-refresh">7 次</output></div>
+                <p id="chart-keyboard-hint" class="chart-hint">拖动、触摸图表，或聚焦滑杆后用方向键读取同一横坐标的两条线。</p><div id="chart-readout" class="chart-readout" aria-live="polite"></div>
+              </div>
+              <div id="curve-table-wrapper" class="table-scroll" role="region" aria-label="两模型完整概率数据" tabindex="0" hidden><table id="curve-table"><caption id="curve-table-caption">各额外刷新数的最终持牌成功率（百分比为四舍五入值）</caption><thead><tr><th scope="col">额外刷新数</th><th scope="col">旧牌先放回</th><th scope="col">先抽新牌再放回</th></tr></thead><tbody id="curve-table-body"></tbody></table></div>
+              <p class="chart-hint">曲线连接离散计算点，不表示小数次刷新。概率为模型计算；百分比保留 4 位小数，首页概览保留 2 位。</p>
+            </section>
+          </div>
+        </section>
+        <section id="article" class="content-section article-section" aria-labelledby="article-title"><p class="eyebrow">可追溯 · 可复现</p><h2 id="article-title">推导、结果与来源证据</h2><p class="article-intro">以下保留研究文章的推导与来源边界。在线数学排版不可用时，公式的原始文本仍可阅读。</p><article id="research-article" class="prose">{{ARTICLE}}</article></section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>独立概率研究，非官方规则说明。没有账号、追踪或数据提交。</p><a href="https://github.com/luori7hao/sanguosha-mulligan-analysis" target="_blank" rel="noopener noreferrer">查看源码与复现方法 <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>

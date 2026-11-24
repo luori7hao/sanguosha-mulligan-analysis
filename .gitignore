@@ -1,0 +1,9 @@
+# Local agent state, credentials, and generated test artifacts
+.claude/
+.work/
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.*
+.DS_Store
