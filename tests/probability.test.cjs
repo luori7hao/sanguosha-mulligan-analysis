@@ -646,7 +646,7 @@ test('zero-budget page never requests unreachable hypothetical refreshes', () =>
   assert.equal(page.get('draw-first-result').textContent, '100.0000%');
   assert.equal(page.get('curve-table-body').children.length, 1);
   assert.equal(page.get('chart-refresh').max, '0');
-  assert.match(page.get('calculation-status').textContent, /已完成 0–0/);
+  assert.match(page.get('calculation-status').textContent, /已完成 r = 0–0/);
   function finiteGeometry(el) {
     for (const name of ['d', 'x', 'y', 'cx', 'cy', 'x1', 'x2', 'y1', 'y2'])
       assert.doesNotMatch(el.getAttribute(name) || '', /NaN|Infinity/);

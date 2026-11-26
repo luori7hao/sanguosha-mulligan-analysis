@@ -32,6 +32,38 @@ OUTPUT = ROOT / "docs" / "index.html"
 PREVIEW = ROOT / ".work" / "preview.html"
 MATHJAX_URL = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"
 
+# Preserve original Markdown bytes and research/-relative source links.
+# Rewrite only known anchor hrefs in rendered HTML, never article text.
+SUPPORT_FILES = (
+    ("research/article.md", "docs/article.md"),
+    ("research/search-log.md", "docs/search-log.md"),
+    ("research/sources.json", "docs/data/sources.json"),
+    ("scripts/calculate.py", "docs/source/calculate.py"),
+    ("scripts/verify_reference.py", "docs/source/verify_reference.py"),
+)
+ARTICLE_LOCAL_LINKS = {
+    "article.md": "article.md",
+    "../docs/assets/probability.js": "assets/probability.js",
+    "../scripts/calculate.py": "source/calculate.py",
+    "../scripts/verify_reference.py": "source/verify_reference.py",
+    "../docs/data/results.json": "data/results.json",
+    "sources.json": "data/sources.json",
+    "search-log.md": "search-log.md",
+}
+# Exact project identity and paths only; third-party evidence stays untouched.
+PROJECT_BLOB_PATH = re.compile(
+    r"^/luori7hao/sanguosha-mulligan-analysis/blob/(?:main|v1\.[^/]+)/(.+)$"
+)
+PROJECT_BLOB_LINKS = {
+    "research/article.md": "article.md",
+    "docs/assets/probability.js": "assets/probability.js",
+    "scripts/calculate.py": "source/calculate.py",
+    "scripts/verify_reference.py": "source/verify_reference.py",
+    "docs/data/results.json": "data/results.json",
+    "research/sources.json": "data/sources.json",
+    "research/search-log.md": "search-log.md",
+}
+
 # The page is a consumer of the agreed UMD contract, not a second math implementation.
 NODE_COMPUTATION = r"""
 'use strict';
@@ -83,7 +115,10 @@ def run(command: list[str], *, label: str, text: str | None = None, timeout: int
 
 
 def require_inputs() -> None:
-    missing = [path for path in (ARTICLE, TEMPLATE, CSS, SITE_JS, MATH_JS) if not path.is_file()]
+    inputs = (ARTICLE, TEMPLATE, CSS, SITE_JS, MATH_JS) + tuple(
+        ROOT / source for source, _ in SUPPORT_FILES
+    )
+    missing = [path for path in inputs if not path.is_file()]
     if missing:
         paths = "\n".join(f"  {path}" for path in missing)
         raise BuildError(f"构建输入尚未完成：\n{paths}\n请等待对应上游文件完成；不会填入假文章或假概率。")
@@ -143,6 +178,21 @@ def safe_article_url(value: str) -> bool:
     return not parsed.netloc and not value.startswith("//") and ":" not in parsed.path.split("/", 1)[0]
 
 
+def local_article_href(value: str) -> str:
+    """Map known self-references, preserving query/fragment and other URLs."""
+    parsed = urlsplit(value.strip())
+    mapped = None
+    if not parsed.scheme and not parsed.netloc:
+        mapped = ARTICLE_LOCAL_LINKS.get(parsed.path)
+    elif parsed.scheme.lower() in {"http", "https"} and parsed.netloc == "github.com":
+        match = PROJECT_BLOB_PATH.fullmatch(parsed.path)
+        if match:
+            mapped = PROJECT_BLOB_LINKS.get(match.group(1))
+    if mapped is None:
+        return value
+    return mapped + ("?" + parsed.query if parsed.query else "") + ("#" + parsed.fragment if parsed.fragment else "")
+
+
 class ArticleSanitizer(HTMLParser):
     """Serialize a balanced, allowlisted fragment; discard forbidden subtrees."""
 
@@ -164,6 +214,8 @@ class ArticleSanitizer(HTMLParser):
                     continue
                 if name in {"href", "src"} and not safe_article_url(value):
                     continue
+                if tag == "a" and name == "href":
+                    value = local_article_href(value)
                 kept.append(f' {name}="{escape(value, quote=True)}"')
             self.parts.append(f"<{tag}{''.join(kept)}>")
         if tag not in HTML_VOID_TAGS:
@@ -294,6 +346,41 @@ def write_output(path: Path, content: str) -> None:
     print(f"生成：{path}")
 
 
+def support_contents() -> list[tuple[Path, bytes]]:
+    """Read trusted, existing local inputs only; never fetch linked sources."""
+    contents = []
+    for source, destination in SUPPORT_FILES:
+        try:
+            contents.append((ROOT / destination, (ROOT / source).read_bytes()))
+        except OSError as error:
+            raise BuildError(f"无法读取支持文件 {ROOT / source}：{error}") from error
+    return contents
+
+
+def compare_support(path: Path, expected: bytes) -> bool:
+    if not path.is_file():
+        print(f"缺少生成文件：{path}", file=sys.stderr)
+        return False
+    try:
+        matches = path.read_bytes() == expected
+    except OSError as error:
+        raise BuildError(f"无法读取支持文件 {path}：{error}") from error
+    if not matches:
+        print(f"生成文件已过期：{path}", file=sys.stderr)
+        return False
+    print(f"同步：{path}")
+    return True
+
+
+def write_support(path: Path, content: bytes) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+    except OSError as error:
+        raise BuildError(f"无法写入支持文件 {path}：{error}") from error
+    print(f"复制：{path}")
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -307,16 +394,20 @@ def main(argv: list[str] | None = None) -> int:
         pandoc, node = tools()
         html = build_html(pandoc, node)
         outputs = [(OUTPUT, html)]
+        supporting = support_contents()
         if args.artifact:
             outputs.append((PREVIEW, artifact_fragment(html)))
         if args.check:
             results = [compare(path, content) for path, content in outputs]
+            results.extend(compare_support(path, content) for path, content in supporting)
             if not all(results):
                 print("请运行 python scripts/build.py" + (" --artifact" if args.artifact else "") + " 更新生成文件。", file=sys.stderr)
                 return 1
         else:
             for path, content in outputs:
                 write_output(path, content)
+            for path, content in supporting:
+                write_support(path, content)
     except BuildError as error:
         print(f"构建停止：{error}", file=sys.stderr)
         return 2

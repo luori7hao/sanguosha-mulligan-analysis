@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 1,
+  "compiled": "2026-11-24",
+  "scope": "独立科普研究引用登记，不是官方说明或同行评审论文。",
+  "provenance": "正文获取状态依据已完成的研究及独立复核报告，优先后者；本整理步骤只新增一次公开GitHub版本元数据查询。accessed记录研究/复核访问日，不意味着整理者重开所有网页。",
+  "evidenceGrades": {
+    "A": "官方历史规则/公告或权威数学技术文档，仅证明其明确事项。",
+    "B": "已读社区、玩家攻略、博客、源码或存档说明，不保证当前配置及同行评审。",
+    "C": "只读预览、部分书目等，证据仅限取得片段。",
+    "D": "索引/标题/关联链接，正文或关键内容未核验。"
+  },
+  "acquisitionDefinitions": {
+    "full": "正文/源码/所登记页面已读；不表示论文附件、全部图像或公式均已读取，见具体范围说明。",
+    "partial": "只取得预览、摘要、部分书目。",
+    "index": "只取得索引、标题或关联链接。"
+  },
+  "datePolicy": "未知日期用null；编辑、托管、索引、自署及提交日期不等于原始发表或规则生效日期。",
+  "sources": [
+    {
+      "id": "official-hand-card-2020",
+      "title": "三国杀的那些道具",
+      "url": "https://www.sanguosha.cn/guide-info-87.html",
+      "date": "2020-06-22",
+      "dateNote": "页面发表时间2020-06-22 15:40:20，独立复核确认。",
+      "accessed": "2026-11-24",
+      "sourceKind": "official-rule",
+      "evidenceGrade": "A",
+      "acquisition": "full",
+      "shortQuote": "手气卡：你可以通过消耗一张手气卡，重新抽取游戏开始时的四张手牌",
+      "supports": [
+        "历史官方描述：消耗一张手气卡、重抽开局四张；支持整手刷新建模。"
+      ],
+      "doesNotEstablish": [
+        "未说明七次上限、2026所有模式权限、洗回顺序或多人抽样池。",
+        "未实测当前客户端，不证明当前绝无部分留牌或回选功能。"
+      ],
+      "researchRecords": [
+        ".work/research/mechanics-research.md",
+        ".work/research/mechanics-verification.md"
+      ]
+    },
+    {
+      "id": "official-hosted-farmer-guide-2020",
+      "title": "斗地主攻略——二号位选将篇",
+      "url": "https://www.sanguosha.cn/pc/guide-info-97.html",
+      "date": "2020-06-22",
+      "dateNote": "页面发表时间2020-06-22 19:13:51，独立复核确认；/pc/为网页路径，页面品牌为移动版。",
+      "accessed": "2026-11-24",
+      "sourceKind": "official-hosted-player-guide",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "作者就玩过农民郭嘉，当时刷了四个过拆；由于脚气卡一局只能用7次",
+      "supports": [
+        "官网刊载的历史玩家攻略描述农民刷牌、每局七次。"
+      ],
+      "doesNotEstablish": [
+        "不因官网域名升级为A规则规格；不证明2026所有场次、农民必可七次或服务器实现。"
+      ],
+      "researchRecords": [
+        ".work/research/mechanics-research.md",
+        ".work/research/mechanics-verification.md"
+      ]
+    },
+    {
+      "id": "bwiki-msgs-hand-card",
+      "title": "手气卡（三国杀移动版BWIKI）",
+      "url": "https://wiki.biligame.com/msgs/手气卡",
+      "date": "2022-10-20",
+      "dateNote": "最后编辑日期2022-10-20 16:31。",
+      "accessed": "2026-11-24",
+      "sourceKind": "community-wiki",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "可以重新抽取游戏开始时的4张手牌（每局最多7次）（排位赛模式,王者之战模式,禁卡局禁用）",
+      "supports": [
+        "历史社区记录：整手四张重抽、最多七次及部分模式禁用。"
+      ],
+      "doesNotEstablish": [
+        "编辑日期非规则生效日，不是现行所有模式官方规格。",
+        "与历史攻略一致不证明独立实测；不证明A/B/C机制。"
+      ],
+      "researchRecords": [
+        ".work/research/mechanics-research.md",
+        ".work/research/mechanics-verification.md"
+      ]
+    },
+    {
+      "id": "official-doudizhu-mode",
+      "title": "模式介绍—欢乐斗地主",
+      "url": "https://www.sanguosha.cn/pc/mode-info-5.html",
+      "date": null,
+      "dateNote": "页面未标发布日期。",
+      "accessed": "2026-11-24",
+      "sourceKind": "official-rule",
+      "evidenceGrade": "A",
+      "acquisition": "full",
+      "shortQuote": "地主与两个农民战斗，击败对方即可获胜。地主拥有额外技能。",
+      "supports": [
+        "移动版阵营结构及存在额外技能。"
+      ],
+      "doesNotEstablish": [
+        "取得页面文本，未OCR全部图片，不称穷尽全部图像。",
+        "未取得完整地主技能、牌表、刷新细则。"
+      ],
+      "researchRecords": [
+        ".work/research/mechanics-research.md",
+        ".work/research/mechanics-verification.md"
+      ]
+    },
+    {
+      "id": "bwiki-bahu-qi-liuhong",
+      "title": "跋扈（三国杀移动版BWIKI）",
+      "url": "https://wiki.biligame.com/msgs/跋扈",
+      "date": "2024-08-15",
+      "dateNote": "最后编辑时间2024-08-15 10:28；所属武将是起刘宏。",
+      "accessed": "2026-11-24",
+      "sourceKind": "community-wiki",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "锁定技，①准备阶段，你摸一张牌；②你于出牌阶段内使用【杀】的次数上限+1。",
+      "supports": [
+        "起刘宏同名技能的时机与效果。"
+      ],
+      "doesNotEstablish": [
+        "不能单独证明地主当前技能。",
+        "地主后摸三张另用给定场景，排除其他技能、跳阶段及中间移牌。"
+      ],
+      "researchRecords": [
+        ".work/research/mechanics-research.md",
+        ".work/research/mechanics-verification.md"
+      ]
+    },
+    {
+      "id": "ali213-doudizhu-guide-2025",
+      "title": "三国杀斗地主规则介绍",
+      "url": "https://m.ali213.net/news/gl2503/1627611.html",
+      "date": "2025-03-06",
+      "dateNote": "页面发表时间2025-03-06 09:31:45，独立复核确认。",
+      "accessed": "2026-11-24",
+      "sourceKind": "player-guide",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "地主和农民的初始手牌均为4张（可使用手气卡刷牌）",
+      "supports": [
+        "第三方手游攻略记载双方四张起手及使用手气卡。"
+      ],
+      "doesNotEstablish": [
+        "未明确客户端版本、服务器或场次；手游标签不能排除版本混写。",
+        "不是当前移动版直接验证。"
+      ],
+      "researchRecords": [
+        ".work/research/mechanics-research.md",
+        ".work/research/mechanics-verification.md"
+      ]
+    },
+    {
+      "id": "historical-rules-game-flow",
+      "title": "游戏的流程（三国杀官方规则集3.0转载）",
+      "url": "https://gltjk.com/sanguosha/rules/flow/game.html",
+      "date": null,
+      "dateNote": "页面未标发布日期。",
+      "accessed": "2026-11-24",
+      "sourceKind": "rules-reprint",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "准备阶段 → 判定阶段 → 摸牌阶段 → 出牌阶段 → 弃牌阶段 → 结束阶段；角色摸两张牌。",
+      "supports": [
+        "历史通用回合顺序和正常摸牌两张。"
+      ],
+      "doesNotEstablish": [
+        "非官网托管的历史规则转载，不证明地主当前技能或移动版开局刷新。"
+      ],
+      "researchRecords": [
+        ".work/research/mechanics-research.md",
+        ".work/research/mechanics-verification.md"
+      ]
+    },
+    {
+      "id": "mobile-doudizhu-community-160-2020",
+      "title": "2、手机三国杀斗地主模式攻略",
+      "url": "https://www.andlaou.com/archives/114307",
+      "date": "2020-10-19",
+      "dateNote": "日期由搜索索引独立核对，不冒充页面元数据。",
+      "accessed": "2026-11-24",
+      "sourceKind": "community-table",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "由于牌堆数量有160张；二兵三乐两闪电，双陆桃来五醉翁。",
+      "supports": [
+        "明确手机斗地主的历史160张资料；桃12、兵粮2、乐3、闪电2。"
+      ],
+      "doesNotEstablish": [
+        "不是2026带版本号完整官方牌表。",
+        "不随牌表背书文内概率；期望桃数0.3不是至少一桃概率。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ]
+    },
+    {
+      "id": "doudizhu-community-table-2023",
+      "title": "【三国杀斗地主】农民手牌全方位解析",
+      "url": "https://m.163.com/dy/article/HTDTHJVG05561PAE.html",
+      "date": "2023-02-13",
+      "dateNote": "手机页元数据2023-02-13 01:01:46经独立复核取得；桌面页受限。",
+      "accessed": "2026-11-24",
+      "sourceKind": "community-table",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "桃12张；无懈可击7张；诸葛连弩2张",
+      "supports": [
+        "斗地主玩家牌表：基本85、锦囊50、装备25，合计160；AK2/桃12/无懈7。"
+      ],
+      "doesNotEstablish": [
+        "无法确认具体客户端与版本，不能单独证明当前移动版配置。",
+        "不建立连续刷新抽样机制。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ],
+      "alternateUrls": [
+        "https://www.163.com/dy/article/HTDTHJVG05561PAE.html"
+      ]
+    },
+    {
+      "id": "bwiki-standard-108-includes-ex",
+      "title": "标准包卡牌",
+      "url": "https://wiki.biligame.com/sgs/标准包卡牌",
+      "date": "2024-06-16",
+      "dateNote": "研究登记为页面更新日期，非牌包生效日。",
+      "accessed": "2026-11-24",
+      "sourceKind": "community-table",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "共108张牌……每种花色中各有1张ex牌。",
+      "supports": [
+        "标准108已含4EX；逐张核查连弩2、桃8、无懈4。"
+      ],
+      "doesNotEstablish": [
+        "不能108再加EX；不是移动版斗地主专用牌表。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ]
+    },
+    {
+      "id": "bwiki-junzheng-52",
+      "title": "军争篇卡牌",
+      "url": "https://wiki.biligame.com/sgs/军争篇卡牌",
+      "date": "2025-07-15",
+      "dateNote": "研究登记为页面更新日期，非牌包生效日。",
+      "accessed": "2026-11-24",
+      "sourceKind": "community-table",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "共52张牌，每种花色各13张……",
+      "supports": [
+        "军争52；连弩0、桃4、无懈3；合计160/2/12/7。"
+      ],
+      "doesNotEstablish": [
+        "普通牌包计数一致性不证明移动版斗地主使用相同配置。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ]
+    },
+    {
+      "id": "official-guozhan-treasure-2026",
+      "title": "三国杀国战模式更新公告",
+      "url": "https://www.sanguosha.cn/news/detail/2424.html",
+      "date": "2026-11-06",
+      "dateNote": "原研究索引时间10:00；独立复核随后取得正文。",
+      "accessed": "2026-11-24",
+      "sourceKind": "official-rule",
+      "evidenceGrade": "A",
+      "acquisition": "full",
+      "shortQuote": "11月6日18点对国战模式进行更新；木牛流马，装备牌/宝物，方片5。",
+      "supports": [
+        "公告明确仅针对国战，列木牛流马装备信息。"
+      ],
+      "doesNotEstablish": [
+        "不能套到斗地主或证明斗地主N161。",
+        "公告不提供国战完整牌堆；N161只为基线新增一张敏感性。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ],
+      "acquisitionNote": "采用独立复核更新后的正文已读状态。"
+    },
+    {
+      "id": "official-doudizhu-roster-dec2024",
+      "title": "2024年12月斗地主将池调整公告",
+      "url": "https://www.sanguosha.cn/index.php/pc/news-detail-1963.html",
+      "date": "2024-11-29",
+      "dateNote": "日期来自研究登记；独立复核取得正文，不补未记录时分秒。",
+      "accessed": "2026-11-24",
+      "sourceKind": "official-rule",
+      "evidenceGrade": "A",
+      "acquisition": "full",
+      "shortQuote": "本月除新增新上线武将外，未移除武将。",
+      "supports": [
+        "调整对象是武将池。"
+      ],
+      "doesNotEstablish": [
+        "不能证明牌堆未变、目标牌数或刷新机制。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ],
+      "acquisitionNote": "采用独立复核正文已读状态，原研究部分依赖索引。"
+    },
+    {
+      "id": "official-doudizhu-peak-2025",
+      "title": "斗地主巅峰赛优化调整公告",
+      "url": "https://www.sanguosha.cn/news/detail/2137.html",
+      "date": "2025-09-05",
+      "dateNote": "日期来自研究登记；独立复核取得正文。",
+      "accessed": "2026-11-24",
+      "sourceKind": "official-rule",
+      "evidenceGrade": "A",
+      "acquisition": "full",
+      "shortQuote": null,
+      "supports": [
+        "公告涉及巅峰赛地主技能恃强调整。"
+      ],
+      "doesNotEstablish": [
+        "不提供完整牌堆或手气卡流程。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ],
+      "quoteNote": "研究报告未保存可逐字核对的正文短引，不将主题概括伪造为引文。",
+      "acquisitionNote": "采用独立复核正文已读状态。"
+    },
+    {
+      "id": "official-doudizhu-roster-nov2026",
+      "title": "2026年11月斗地主将池调整公告",
+      "url": "https://www.sanguosha.cn/news/detail/2417.html",
+      "date": "2026-10-30",
+      "dateNote": "原研究记录时间15:00:05；独立复核取得正文。",
+      "accessed": "2026-11-24",
+      "sourceKind": "official-rule",
+      "evidenceGrade": "A",
+      "acquisition": "full",
+      "shortQuote": null,
+      "supports": [
+        "讨论普通、至尊、巅峰及时光场武将池。"
+      ],
+      "doesNotEstablish": [
+        "不能证明各场牌堆相同或2024—2026牌堆未变。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ],
+      "quoteNote": "研究报告未保存正文逐字短引，标题与主题不冒充引文。",
+      "acquisitionNote": "采用独立复核正文已读状态。"
+    },
+    {
+      "id": "mobile-doudizhu-shuffling-guide-2025",
+      "title": "三国杀斗地主：针对不同地主的刷牌技巧",
+      "url": "https://finance.sina.com.cn/tech/roll/2025-09-15/doc-infqqiwi4560803.shtml",
+      "date": "2025-09-15",
+      "dateNote": "页面日期及手杀语境经独立复核确认。",
+      "accessed": "2026-11-24",
+      "sourceKind": "player-guide",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "斗地主模式一直是手杀中最受欢迎的玩法之一……；优先考虑刷出无懈可击，以应对可能的乐不思蜀。",
+      "supports": [
+        "2025手杀攻略仍把乐不思蜀视为可用牌。"
+      ],
+      "doesNotEstablish": [
+        "不是实测牌表；不证明乐的数量、兵粮闪电配置或当前牌堆。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ]
+    },
+    {
+      "id": "zhihu-equipment-deck-index",
+      "title": "牌堆构成和收益分析—装备篇",
+      "url": "https://zhuanlan.zhihu.com/p/1897256812513821576",
+      "date": null,
+      "dateNote": "准确发布日期未核实。",
+      "accessed": "2026-11-24",
+      "sourceKind": "search-index",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": "牌堆为标准军争牌堆160牌",
+      "supports": [
+        "原研究索引显示作者把160张用于含移动版斗地主的场景。"
+      ],
+      "doesNotEstablish": [
+        "独立复核未取得正文，未核实移动版适用及连弩条目完整上下文。",
+        "不能承担主牌表结论。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ],
+      "quoteNote": "短引仅来自原研究索引。"
+    },
+    {
+      "id": "zhihu-junba-deck-index",
+      "title": "三国杀军八场牌堆结构（一）",
+      "url": "https://zhuanlan.zhihu.com/p/163827484",
+      "date": null,
+      "dateNote": "准确发布日期未核实。",
+      "accessed": "2026-11-24",
+      "sourceKind": "search-index",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": null,
+      "supports": [
+        "原研究索引转述160/161与木牛流马有关，保留历史跨模式线索。"
+      ],
+      "doesNotEstablish": [
+        "未读正文；不能证明斗地主N161。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ],
+      "quoteNote": "只有索引转述，不反造正文引句。"
+    },
+    {
+      "id": "community-treasure-preview-index",
+      "title": "三国杀即将增加宝物栏（3宝物）",
+      "url": "https://xianhua.sanguosha.cn/postDetails?id=11377245",
+      "date": null,
+      "dateNote": "原研究只标2025社区前瞻，准确日期未核实。",
+      "accessed": "2026-11-24",
+      "sourceKind": "search-index",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": null,
+      "supports": [
+        "宝物栏前瞻讨论线索。"
+      ],
+      "doesNotEstablish": [
+        "未读正文，不证明正式上线时间、模式或斗地主牌堆变化。"
+      ],
+      "researchRecords": [
+        ".work/research/deck-research.md",
+        ".work/research/deck-verification.md"
+      ],
+      "quoteNote": "只保存标题线索，不造正文引文。"
+    },
+    {
+      "id": "qinghao-sgs-probabilities",
+      "title": "三国杀武将技能概率 — Qinghao’s Blog",
+      "url": "https://qinghaoh.github.io/posts/sgs/",
+      "date": null,
+      "dateNote": "抓取正文未显示明确发布日期；自述十年前帖子不等于当前增补内容年代。",
+      "accessed": "2026-11-24",
+      "sourceKind": "blog",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "有限状态、时间齐次的马尔可夫链",
+      "supports": [
+        "正文已读：理想独立有放回与有限牌堆、超几何/负超几何、糜竺资援的位掩码动态规划及有限状态马尔可夫链。",
+        "明确三国杀已有相关数学应用先例，本文不以这些工具主张原创。"
+      ],
+      "doesNotEstablish": [
+        "已读范围只考察军争篇卡牌，不强化为仅军争八人场。",
+        "非移动版斗地主连续手气卡专项研究，不证明换牌独立性或同行评审。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "acquisitionNote": "正文已读；独立复核确认主要内容，但提取器遗漏部分数学公式，不宣称逐符号完整核验。"
+    },
+    {
+      "id": "github-sgs-calc-probability",
+      "title": "Sanguosha Numerical Breakdown — scripts/calc_probability.py",
+      "url": "https://github.com/wangdingwen163/sanguosha-numerical-breakdown/blob/29a8ee5f36b34eacfc343d3e77424223ee543089/scripts/calc_probability.py",
+      "date": "2026-09-26",
+      "dateNote": "一次只读GitHub API返回文件最近提交时间2026-09-26T12:53:52Z，不是首次公开日期。",
+      "accessed": "2026-11-24",
+      "sourceKind": "code",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": null,
+      "supports": [
+        "研究及独立复核已读完整脚本：桌游108含EX＋52＝160，起手4，桃12/无懈7/连弩2，组合数补事件计算4/6/10张命中概率。",
+        "公开可复算起手概率先例；链接固定到文件最近提交。"
+      ],
+      "doesNotEstablish": [
+        "桌游基准，不证明移动版牌表、连续重刷或各手独立。",
+        "不背书仓库全部战斗模型；独立复核指出留闪效应的下界称呼方向问题。",
+        "本次API只查询版本元数据，未重新下载源码或运行参考仓库测试。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "dateKind": "last-file-commit",
+      "quoteNote": "研究报告未保存逐字代码行，不把公式概述冒充源码引文。",
+      "alternateUrls": [
+        "https://github.com/wangdingwen163/sanguosha-numerical-breakdown/blob/main/scripts/calc_probability.py"
+      ],
+      "revision": {
+        "commitSha": "29a8ee5f36b34eacfc343d3e77424223ee543089",
+        "blobSha": "20f9e1a6dd0111c93c2a165e18dfd836d6d6d0f1",
+        "branchAtAccess": "main",
+        "committedAt": "2026-09-26T12:53:52Z",
+        "commitUrl": "https://github.com/wangdingwen163/sanguosha-numerical-breakdown/commit/29a8ee5f36b34eacfc343d3e77424223ee543089",
+        "acquisition": "one-read-only-gh-api-graphql-query"
+      }
+    },
+    {
+      "id": "github-sgs-readme",
+      "title": "三国杀数值拆解·可复算模型 — README",
+      "url": "https://github.com/wangdingwen163/sanguosha-numerical-breakdown",
+      "date": "2026-09-26",
+      "dateNote": "README自署日期经复核确认；不是提交日期。",
+      "accessed": "2026-11-24",
+      "sourceKind": "code",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "三国杀数值拆解·可复算模型",
+      "supports": [
+        "已读README及桌游数值模型定位。"
+      ],
+      "doesNotEstablish": [
+        "自署日期不是首次公开时间，不证明同行评审或整个仓库正确。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ]
+    },
+    {
+      "id": "learning-document-preview",
+      "title": "“三国杀”中的数学问题分析",
+      "url": "https://max.book118.com/html/2017/0903/131680261.shtm",
+      "date": "2017-09-03",
+      "dateNote": "已确认托管日期，不是作品原始完成日。",
+      "accessed": "2026-11-24",
+      "sourceKind": "abstract-only",
+      "evidenceGrade": "C",
+      "acquisition": "partial",
+      "shortQuote": "“三国杀”中的数学问题分析",
+      "supports": [
+        "独立复核取得题名、研究性学习文档摘要/预览，摘要报告甄姬期望约0.98。",
+        "可作为技能概率研究补充先例。"
+      ],
+      "doesNotEstablish": [
+        "完整推导、参数与0.98181精确值未核验。",
+        "未确认期刊、会议或同行评审，不公开无必要学生/教师姓名。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "acquisitionNote": "摘要/预览已读，全文下载受限。"
+    },
+    {
+      "id": "sgszero-zenodo-record",
+      "title": "SGSzero: Training a Compact Sanguosha Agent via Privileged Rule-Based Supervision",
+      "url": "https://zenodo.org/records/23828678",
+      "date": null,
+      "dateNote": "OpenAlex索引标2026，所读存档未显示可确认完整发布日期。",
+      "accessed": "2026-11-24",
+      "sourceKind": "abstract-only",
+      "evidenceGrade": "B",
+      "acquisition": "full",
+      "shortQuote": "play or pass",
+      "supports": [
+        "已读存档说明：三国杀机器学习研究，说明报告1.76M参数及play-or-pass子任务80.9%准确率。"
+      ],
+      "doesNotEstablish": [
+        "只读存档说明，未读论文PDF；不是刷牌概率论文。",
+        "Zenodo存档不证明同行评审或首次性。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "versionDoi": "10.5281/zenodo.23828678",
+      "conceptDoi": "10.5281/zenodo.23828677",
+      "acquisitionNote": "full仅指所登记存档页面说明，不是论文全文。"
+    },
+    {
+      "id": "multiple-coupon-markov-record",
+      "title": "A multiple coupon collection process and its Markov embedding structure",
+      "url": "https://arxiv.org/abs/2405.05203",
+      "date": null,
+      "dateNote": "原研究索引初次提交2024-05-08，独立返回未显示日期，暂不列确认日期。",
+      "accessed": "2026-11-24",
+      "sourceKind": "scholarly-record",
+      "evidenceGrade": "C",
+      "acquisition": "partial",
+      "shortQuote": null,
+      "supports": [
+        "独立复核确认题名及期刊信息：Monatsh. Math. 205 (2026), 357–381与DOI。",
+        "索引描述随机子集集券与马尔可夫嵌入，属通用数学背景线索。"
+      ],
+      "doesNotEstablish": [
+        "独立返回未显示摘要，不称已完整读摘要或全文。",
+        "非三国杀论文；累计收集与最后持有不同，不能直接移植结论。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "journalDoi": "10.1007/s00605-026-02153-x",
+      "quoteNote": "未保存可核对正文/摘要短引。"
+    },
+    {
+      "id": "tieba-huanggai-ak-index",
+      "title": "【概率帝】让我们来看看一波流黄盖能拿到连弩的概率。",
+      "url": "https://tieba.baidu.com/p/1240357467",
+      "date": null,
+      "dateNote": "原索引标2011-10-10，独立仅确认标题未确认日期。",
+      "accessed": "2026-11-24",
+      "sourceKind": "search-index",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": "标＋军争一共160牌，2连弩。",
+      "supports": [
+        "原研究索引的早期黄盖连弩获取概率线索；独立原URL返回标题。"
+      ],
+      "doesNotEstablish": [
+        "无可读楼层正文，160/2及22.01%未独立核验。",
+        "过牌不是手气卡换起手，不背书报告值。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "quoteNote": "短引仅来自原研究搜索索引，不是已核查楼层正文。"
+    },
+    {
+      "id": "tieba-luanchao-refresh-index",
+      "title": "什么时候发动乱朝是正收益？谋贾诩农民策略解析",
+      "url": "https://tieba.baidu.com/p/10932338948",
+      "date": null,
+      "dateNote": "原索引标2026-08-10，独立复核未确认。",
+      "accessed": "2026-11-24",
+      "sourceKind": "search-index",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": null,
+      "supports": [
+        "原研究索引直接命中斗地主连续刷牌、闪/桃/无懈组合概率线索。"
+      ],
+      "doesNotEstablish": [
+        "原URL抓取失败，补充搜索无可用目标证据；日期、四组数值、15次含义、牌池与平台未核验。",
+        "不背书索引数值，也不根据差异判定作者算错。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "quoteNote": "不转录未核实百分比作为引用结论。"
+    },
+    {
+      "id": "zhihu-doudizhu-refresh-strategy-index",
+      "title": "三国杀：斗地主对局的细节，从刷“脚气卡”开始",
+      "url": "https://zhuanlan.zhihu.com/p/460967375",
+      "date": null,
+      "dateNote": "确切日期未核验。",
+      "accessed": "2026-11-24",
+      "sourceKind": "search-index",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": null,
+      "supports": [
+        "标题/索引中的起手刷牌策略背景。"
+      ],
+      "doesNotEstablish": [
+        "正文抓取失败，未取得AK/桃/无懈概率公式。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "quoteNote": "仅标题及主题线索。"
+    },
+    {
+      "id": "bilibili-deck-part3-index",
+      "title": "三国杀数据分析——牌堆篇（三）",
+      "url": "https://www.bilibili.com/opus/322822261798438630",
+      "date": null,
+      "dateNote": "索引标2019-11-17 22:35，独立未取得正文。",
+      "accessed": "2026-11-24",
+      "sourceKind": "search-index",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": "上周我们对诸葛连弩进行了比较详尽的分析。",
+      "supports": [
+        "索引中的牌堆概率及早期连弩系列线索。",
+        "独立数学重建：索引所给五个百分比与N160/K10超几何补事件取两位小数一致。"
+      ],
+      "doesNotEstablish": [
+        "参数是数值重建，不能证明原文实际假设或推导。",
+        "此前连弩文URL未定位，不补造篇（二）链接。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "quoteNote": "短引仅来自原研究索引。"
+    },
+    {
+      "id": "csdn-sgs-probability-index",
+      "title": "三国杀中的概率学问题",
+      "url": "https://blog.csdn.net/liuzibujian/article/details/99992223",
+      "date": null,
+      "dateNote": "原索引标2019-08-25 15:19:27，独立未补强正文及日期。",
+      "accessed": "2026-11-24",
+      "sourceKind": "search-index",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": null,
+      "supports": [
+        "索引讨论理想无限随机牌堆洛神期望及技能概率。"
+      ],
+      "doesNotEstablish": [
+        "全文未读，不背书期望或有限牌堆推导，非手气卡研究。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "quoteNote": "索引概括不反造为引文。"
+    },
+    {
+      "id": "csdn-probability-tool-index",
+      "title": "三国杀概率计算工具开发与OpenHarmony适配实践",
+      "url": "https://blog.csdn.net/weixin_29017445/article/details/165168789",
+      "date": null,
+      "dateNote": "索引标2026-09-12，未核实页面日期。",
+      "accessed": "2026-11-24",
+      "sourceKind": "search-index",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": null,
+      "supports": [
+        "索引提及超几何、条件概率及移动端工具。"
+      ],
+      "doesNotEstablish": [
+        "正文、算法与性能数字未核验，不作核心证据。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "quoteNote": "仅索引线索。"
+    },
+    {
+      "id": "learning-document-renrendoc-index",
+      "title": "“三国杀”中的数学问题分析（人人文库线索）",
+      "url": "https://www.renrendoc.com/paper/342981797.html",
+      "date": null,
+      "dateNote": "索引标上传2024-08-16未独立核验；作品完成日期未知。",
+      "accessed": "2026-11-24",
+      "sourceKind": "search-index",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": null,
+      "supports": [
+        "同题研究性学习文档的另一托管线索。"
+      ],
+      "doesNotEstablish": [
+        "全文未读，不能作独立计算或同行评审证据。",
+        "不公开无必要学生/教师姓名。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "quoteNote": "未保存正文短引。"
+    },
+    {
+      "id": "qinghao-earlier-tieba-linked-lead",
+      "title": "Qinghao正文链接的早期三国杀概率帖",
+      "url": "https://tieba.baidu.com/p/2450798324",
+      "date": null,
+      "dateNote": "原帖题名与发布日期未核实。",
+      "accessed": "2026-11-24",
+      "sourceKind": "linked-lead",
+      "evidenceGrade": "D",
+      "acquisition": "index",
+      "shortQuote": null,
+      "supports": [
+        "已读Qinghao博客给出的渊源链接。"
+      ],
+      "doesNotEstablish": [
+        "本轮未取得原帖正文，不能据此为当前博客增补定年或猜作者身份。"
+      ],
+      "researchRecords": [
+        ".work/research/literature-research.md",
+        ".work/research/literature-verification.md"
+      ],
+      "quoteNote": "只有博客关联链接，不冒充搜索或原帖正文已读。"
+    },
+    {
+      "id": "scipy-hypergeom-1-14",
+      "title": "scipy.stats.hypergeom — SciPy 1.14.0",
+      "url": "https://docs.scipy.org/doc/scipy-1.14.0/reference/generated/scipy.stats.hypergeom.html",
+      "date": null,
+      "dateNote": "文档页面发布日期未确定，1.14.0为版本不是日期。",
+      "accessed": "2026-11-24",
+      "sourceKind": "technical-documentation",
+      "evidenceGrade": "A",
+      "acquisition": "full",
+      "shortQuote": null,
+      "supports": [
+        "独立数学复核读取无放回抽样定义与超几何PMF，与计数公式一致。"
+      ],
+      "doesNotEstablish": [
+        "仅证明数学分布，不建立任何游戏规则、牌表或服务器实现。"
+      ],
+      "researchRecords": [
+        ".work/research/math-research.md",
+        ".work/research/math-verification.md"
+      ],
+      "quoteNote": "复核未保存英文逐字短引，不反造原文。"
+    }
+  ],
+  "coreSourceIds": [
+    "official-hand-card-2020",
+    "official-hosted-farmer-guide-2020",
+    "bwiki-msgs-hand-card",
+    "mobile-doudizhu-community-160-2020",
+    "doudizhu-community-table-2023",
+    "bwiki-standard-108-includes-ex",
+    "bwiki-junzheng-52",
+    "qinghao-sgs-probabilities",
+    "github-sgs-calc-probability",
+    "scipy-hypergeom-1-14"
+  ],
+  "scientificBoundaries": [
+    "N160/AK2/桃12/无懈7是有手机斗地主历史资料支持的计算基线，未取得2026当前完整官方牌表；108已含4EX，108＋52＝160。",
+    "2026木牛流马公告限国战，不能套斗地主；N161只是基线额外加一张、其余不变敏感性。",
+    "整手四张重抽及七次有历史描述，现行权限、部分留牌、回选、旧牌回收、多人顺序尚未核实。",
+    "A旧手先放回、B先抽新手再还旧手且仅排除紧邻旧手、C失败手永久排除都是假设；不能说真实概率必在A与B间。",
+    "初始h张，最多r次额外整手刷新，起手满足目标就保留，否则用完预算，然后补d张；计算最终持有而非累计看到，补牌不参加停刷判断。",
+    "N/K/h/r/d/t/o/b等张数、预算与阈值必须整数，非整数张数不接受，有效池下t=0必然成功。",
+    "泛化t>1,d>0不称指定策略全局最优，依赖历史、牌身份或后验的策略须扩充状态。",
+    "农民r0..7只是预算比较，不等于当前权限；union、same-kind、one-each不互斥不能相加，一桃一无懈满足第一第三而非第二。",
+    "数学枚举、精确分数、浮点有限状态求和及蒙特卡洛不能证明服务器或RNG；软件测试状态应另以当前版本的公开测试命令与 CI 输出核对。",
+    "已有超几何/动态规划/马尔可夫分析与公开起手概率代码，不声称首次、没有论文或数学方法原创。"
+  ]
+}

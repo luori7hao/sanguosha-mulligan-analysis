@@ -215,7 +215,7 @@
       timer = setTimeout(() => {
         if (job !== activeJob) return;
         activeJob++;
-        failed('计算超过 15 秒已自动终止。请减小 h、r 或随机锁定范围后重试，页面不会继续占用计算资源。');
+        failed('计算超过 15 秒已自动终止，请适当减小 h、r 或随机锁定范围后重试。');
       }, 15000);
       worker.onerror = () => {
         if (job === activeJob) failed('后台数学模块加载或执行失败。通过本地 HTTP 服务打开网页，并检查模块是否可访问。');
@@ -223,7 +223,7 @@
       worker.onmessage = event => {
         if (job !== activeJob || event.data.job !== job) return;
         if (event.data.kind === 'progress') {
-          $('calculation-status').textContent = `正在后台计算 ${event.data.completed} / ${event.data.total} 个横坐标，尚未替换旧结果。`;
+          $('calculation-status').textContent = `正在后台计算（${event.data.completed} / ${event.data.total}）…`;
         } else if (event.data.kind === 'error') {
           failed(`计算未完成：${event.data.message}`);
         } else if (event.data.kind === 'result') {
@@ -233,7 +233,7 @@
           disposeWorker();
           rows = received; plottedOptions = { ...options }; selection = options.r;
           presentResults();
-          $('calculation-status').textContent = `已完成 0–${options.r} 次额外刷新的两模型计算。数字来自数学假设，不是游戏测量。`;
+          $('calculation-status').textContent = `已完成 r = 0–${options.r} 的概率计算。`;
         }
       };
       worker.postMessage({ job, options });
@@ -254,8 +254,8 @@
     const opponents = p.opponents === 'none' ? '不锁定对手牌'
       : p.opponents === 'fixed' ? `固定排除 ${p.o} 张，其中目标 ${p.b} 张`
       : `均匀随机锁定 ${p.o} 张对手牌（精确混合）`;
-    $('result-context').textContent = `N = ${p.N}，K = ${p.K}，h = ${p.h}，r = ${p.r}，d = ${p.d}，t = ${p.t}；${opponents}。手牌目标数达 t 即停，否则用尽刷新再补摸；d>0 且 t>1 时不宣称最优。两种时序均待验证。`;
-    $('curve-description').textContent = `额外刷新数 0–${rows.length - 1}，初始一手另计。纵轴统一 0–100%；当前选择 r = ${p.r}。与上方当前结果使用相同目标、牌堆及对手情景。`;
+    $('result-context').textContent = `N = ${p.N}，K = ${p.K}，h = ${p.h}，r = ${p.r}，d = ${p.d}，t = ${p.t}；${opponents}。手牌达 t 张即停，否则刷满后再补摸 ${p.d} 张。`;
+    $('curve-description').textContent = `额外刷新数 0–${rows.length - 1}（不含初始手牌），纵轴 0–100%，当前选中 r = ${p.r}。`;
     $('chart-refresh').max = String(rows.length - 1);
     $('chart-refresh').value = String(selection);
     const tbody = $('curve-table-body');
