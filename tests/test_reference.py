@@ -46,6 +46,25 @@ class IndependentReferenceTests(unittest.TestCase):
                     params = dict(N=6, P=P, W=W, h=2, r=2, event=event, model=model)
                     with self.subTest(**params):
                         self.assertEqual(ref.farmer_probability(**params), ref.brute_farmer(**params))
+                        dist = ref.farmer_outcome_distribution(**params)
+                        brute = ref.brute_farmer_outcomes(**params)
+                        self.assertEqual(dist['success'], brute['success'])
+                        self.assertEqual(dist['zero'], brute['zero'])
+                        self.assertEqual(dist['nonzeroFail'], brute['nonzeroFail'])
+                        self.assertEqual(dist['success']+dist['fail'], 1)
+
+    def test_farmer_bricked_zero_scenario(self):
+        for model in ref.MODELS:
+            for r in (0, 3, 7):
+                dist = ref.farmer_outcome_distribution(N=160, P=12, W=7, h=4, r=r, event='union', model=model)
+                self.assertEqual(dist['success'], ref.farmer_probability(N=160, P=12, W=7, h=4, r=r, event='union', model=model))
+                self.assertEqual(dist['success']+dist['zero']+dist['nonzeroFail'], 1)
+                self.assertEqual(dist['zero']+dist['nonzeroFail'], dist['fail'])
+            from_one = ref.farmer_outcome_distribution(N=160, P=12, W=7, h=4, r=7, event='union', model=model, initial_hand=(1, 0))
+            self.assertEqual(from_one['success']+from_one['fail'], 1)
+            if model == 'return-first':
+                prev = ref.farmer_outcome_distribution(N=160, P=12, W=7, h=4, r=6, event='union', model=model)
+                self.assertEqual(from_one['zero'], prev['zero'])
 
     def test_fixed_and_random_labeled_opponents(self):
         for model in ref.MODELS:

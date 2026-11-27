@@ -154,6 +154,54 @@ def farmer_probability(*, N, P, W, h=4, r=0, event='union', model='return-first'
     return success
 
 
+def farmer_outcome_distribution(*, N, P, W, h=4, r=0, event='union', model='return-first', initial_hand=None):
+    """Return exact rational breakdown of final outcomes (success, zero, nonzeroFail, fail)."""
+    validate_single(N, P, h, r, 0, 0, model, 'none', 0, 0)
+    integer('W', W, 0, N)
+    if P+W > N:
+        raise ValueError('P and W are disjoint categories, so P+W must not exceed N')
+    farmer_event(0, 0, event)
+    active, success = {}, ZERO
+    if initial_hand is None:
+        for hand, weight in category_law(N, P, W, h):
+            if farmer_event(*hand, event):
+                success += weight
+            else:
+                active[hand] = weight
+    else:
+        p0, w0 = initial_hand
+        integer('p0', p0, 0, P)
+        integer('w0', w0, 0, W)
+        if p0+w0 > h or h-p0-w0 > N-P-W:
+            raise ValueError('initial_hand counts are incompatible with deck and hand size')
+        if farmer_event(p0, w0, event):
+            success = ONE
+        else:
+            active[(p0, w0)] = ONE
+    if active and r and model == 'draw-first' and 2*h > N:
+        raise ValueError('draw-first farmer refresh requires at least 2*h cards unless the opening event is certain')
+    for _ in range(r):
+        new = defaultdict(Fraction)
+        for (p, w), mass in active.items():
+            law = category_law(N, P, W, h) if model == 'return-first' else category_law(N-h, P-p, W-w, h)
+            for hand, weight in law:
+                if farmer_event(*hand, event):
+                    success += mass*weight
+                else:
+                    new[hand] += mass*weight
+        active = new
+    zero = active.get((0, 0), ZERO)
+    fail = sum(active.values(), ZERO)
+    nonzero_fail = fail-zero
+    return {
+        'success': success,
+        'zero': zero,
+        'nonzeroFail': nonzero_fail,
+        'fail': fail,
+        'zeroGivenFail': zero/fail if fail else None,
+    }
+
+
 def action_schedule(order, refreshes, schedule='round-robin'):
     if schedule not in ('round-robin', 'blocks'):
         raise ValueError('schedule must be round-robin or blocks')
@@ -312,6 +360,40 @@ def brute_farmer(*, N, P, W, h, r, event, model):
         return sum((recurse(v, left-1) for v in hands), ZERO)/len(hands)
     hands = tuple(combinations(range(N), h))
     return sum((recurse(hand, r) for hand in hands), ZERO)/len(hands)
+
+
+def brute_farmer_outcomes(*, N, P, W, h, r, event, model):
+    """Labeled physical-card enumeration returning (success, zero, nonzeroFail)."""
+    farmer_probability(N=N, P=P, W=W, h=h, r=r, event=event, model=model)
+    deck = frozenset(range(N))
+    def counts(hand):
+        return sum(c < P for c in hand), sum(P <= c < P+W for c in hand)
+    @lru_cache(maxsize=None)
+    def recurse(hand, left):
+        p, w = counts(hand)
+        if farmer_event(p, w, event):
+            return (ONE, ZERO, ZERO)
+        if not left:
+            return (ZERO, ONE, ZERO) if p+w == 0 else (ZERO, ZERO, ONE)
+        pool = deck if model == 'return-first' else deck-frozenset(hand)
+        hands = tuple(combinations(sorted(pool), h))
+        s_sum = z_sum = nz_sum = ZERO
+        for v in hands:
+            s, z, nz = recurse(v, left-1)
+            s_sum += s
+            z_sum += z
+            nz_sum += nz
+        n = len(hands)
+        return (s_sum/n, z_sum/n, nz_sum/n)
+    hands = tuple(combinations(range(N), h))
+    s_sum = z_sum = nz_sum = ZERO
+    for hand in hands:
+        s, z, nz = recurse(hand, r)
+        s_sum += s
+        z_sum += z
+        nz_sum += nz
+    n = len(hands)
+    return {'success': s_sum/n, 'zero': z_sum/n, 'nonzeroFail': nz_sum/n}
 
 
 def brute_race(*, N, KA, KG=0, h=1, refreshes=(1, 1, 1), order=(0, 1, 2),
